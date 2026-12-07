@@ -29,6 +29,8 @@
       --btn-shadow: 0 10px 28px rgba(245, 158, 11, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.65);
       --ray-color: rgba(251, 191, 36, 0.12);
       --trophy-shadow: drop-shadow(0 10px 24px rgba(245, 184, 0, 0.42));
+      --tie-gold-grad: linear-gradient(180deg, #ffffff 10%, #fde68a 50%, #f59e0b 95%);
+      --tie-red-grad: linear-gradient(180deg, #ffffff 10%, #ff8585 50%, #ef4444 95%);
     }
     [data-theme="light"] {
       --bg-canvas: radial-gradient(circle at 50% 20%, #fffbeb 0%, #fef3c7 45%, #f8fafc 100%);
@@ -45,6 +47,8 @@
       --btn-shadow: 0 8px 22px rgba(217, 119, 6, 0.32);
       --ray-color: rgba(245, 158, 11, 0.16);
       --trophy-shadow: drop-shadow(0 8px 18px rgba(217, 119, 6, 0.3));
+      --tie-gold-grad: linear-gradient(180deg, #78350f 5%, #b45309 50%, #d97706 95%);
+      --tie-red-grad: linear-gradient(180deg, #7f1d1d 5%, #b91c1c 50%, #ef4444 95%);
     }
 
     /* ================= SATURATED CRIMSON RED CHAMPIONS ================= */
@@ -83,6 +87,55 @@
       --trophy-shadow: drop-shadow(0 8px 20px rgba(220, 38, 38, 0.36));
     }
 
+    /* ================= CO-CHAMPIONS (TIE: DUAL GOLD + CRIMSON) ================= */
+    [data-winner="TIE"][data-theme="dark"] {
+      --bg-canvas:
+        radial-gradient(circle at 22% 24%, rgba(245, 184, 0, 0.22) 0%, transparent 48%),
+        radial-gradient(circle at 78% 24%, rgba(239, 68, 68, 0.24) 0%, transparent 48%),
+        radial-gradient(circle at 50% 65%, #161824 0%, #07080c 100%);
+      --bg-solid: #090b10; --text-main: #ffffff; --text-muted: #e2e8f0;
+      --pill-bg: rgba(255, 255, 255, 0.08); --pill-border: rgba(251, 191, 36, 0.45); --pill-text: #fef3c7;
+      --card-shadow: 0 28px 80px rgba(0, 0, 0, 0.8), -20px 0 85px rgba(245, 184, 0, 0.24), 20px 0 85px rgba(239, 68, 68, 0.24);
+      --badge-bg: linear-gradient(90deg, rgba(245, 158, 11, 0.28), rgba(220, 38, 38, 0.28));
+      --badge-border: rgba(251, 191, 36, 0.65); --badge-text: #fef3c7;
+      --hero-shadow: drop-shadow(0 8px 28px rgba(251, 146, 60, 0.35));
+      --stat-bg: rgba(255, 255, 255, 0.06); --stat-border: rgba(251, 191, 36, 0.35);
+      --stat-label: #fde68a; --stat-value: #ffffff; --stat-sub: #fecaca;
+      --btn-bg: linear-gradient(135deg, #f59e0b 0%, #f97316 50%, #dc2626 100%); --btn-text: #ffffff;
+      --btn-shadow: 0 10px 28px rgba(234, 88, 12, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      --ray-color: rgba(251, 146, 60, 0.14);
+    }
+    [data-winner="TIE"][data-theme="dark"] .success-card {
+      border: 3px solid transparent;
+      background:
+        linear-gradient(135deg, rgba(36, 28, 14, 0.93) 0%, rgba(16, 15, 22, 0.96) 50%, rgba(46, 10, 14, 0.93) 100%) padding-box,
+        linear-gradient(135deg, #fbbf24 0%, #f97316 50%, #ef4444 100%) border-box;
+    }
+
+    [data-winner="TIE"][data-theme="light"] {
+      --bg-canvas:
+        radial-gradient(circle at 22% 20%, #fef3c7 0%, transparent 48%),
+        radial-gradient(circle at 78% 20%, #fee2e2 0%, transparent 48%),
+        #f8fafc;
+      --bg-solid: #fef3c7; --text-main: #0f172a; --text-muted: #334155;
+      --pill-bg: rgba(255, 255, 255, 0.92); --pill-border: #ea580c; --pill-text: #7c2d12;
+      --card-shadow: 0 24px 65px rgba(15, 23, 42, 0.14), -14px 0 50px rgba(245, 158, 11, 0.16), 14px 0 50px rgba(220, 38, 38, 0.16);
+      --badge-bg: linear-gradient(90deg, #fef3c7, #fee2e2);
+      --badge-border: #ea580c; --badge-text: #7c2d12;
+      --hero-shadow: none;
+      --stat-bg: #ffffff; --stat-border: #fdba74;
+      --stat-label: #9a3412; --stat-value: #0f172a; --stat-sub: #b91c1c;
+      --btn-bg: linear-gradient(135deg, #f59e0b 0%, #ea580c 50%, #dc2626 100%); --btn-text: #ffffff;
+      --btn-shadow: 0 8px 22px rgba(234, 88, 12, 0.34);
+      --ray-color: rgba(234, 88, 12, 0.12);
+    }
+    [data-winner="TIE"][data-theme="light"] .success-card {
+      border: 3px solid transparent;
+      background:
+        linear-gradient(135deg, #fffbeb 0%, #ffffff 50%, #fff1f2 100%) padding-box,
+        linear-gradient(135deg, #f59e0b 0%, #ea580c 50%, #dc2626 100%) border-box;
+    }
+
     /* ================= B&W HIGH-CONTRAST TV MODE ================= */
     [data-theme="bw"] {
       --bg-canvas: #ffffff; --bg-solid: #ffffff; --text-main: #000000; --text-muted: #000000;
@@ -94,6 +147,12 @@
       --stat-label: #000000; --stat-value: #000000; --stat-sub: #000000;
       --btn-bg: #000000; --btn-text: #ffffff; --btn-shadow: none;
       --ray-color: rgba(0, 0, 0, 0.05); --trophy-shadow: none;
+      --tie-gold-grad: linear-gradient(180deg, #000000 0%, #000000 100%);
+      --tie-red-grad: linear-gradient(180deg, #000000 0%, #000000 100%);
+    }
+    [data-theme="bw"] .success-card {
+      background: #ffffff !important;
+      border: 3px solid #000000 !important;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -148,6 +207,36 @@
       font-size: clamp(2rem, 5.8vw, 4.4rem); font-weight: 900; line-height: 1.02; letter-spacing: 0.06em;
       text-transform: uppercase; background: var(--hero-grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; filter: var(--hero-shadow);
     }
+
+    /* Co-Champions Dual Title Styling */
+    .winner-name.is-tie {
+      font-size: clamp(1.35rem, 3.8vw, 2.85rem);
+      line-height: 1.15;
+      background: none;
+      -webkit-background-clip: border-box;
+      -webkit-text-fill-color: currentColor;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.28em;
+    }
+    .winner-name.is-tie .tie-gold {
+      background: var(--tie-gold-grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .winner-name.is-tie .tie-amp {
+      color: var(--text-muted);
+      -webkit-text-fill-color: var(--text-muted);
+      font-size: 0.78em;
+    }
+    .winner-name.is-tie .tie-red {
+      background: var(--tie-red-grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
     .winner-sub { font-size: clamp(0.75rem, 1.6vw, 1.05rem); font-weight: 700; color: var(--text-muted); letter-spacing: 0.14em; text-transform: uppercase; }
 
     /* Two-Line Stacked Labels + Score Inside Stat Cards */
@@ -224,21 +313,21 @@
         <div class="stats-grid">
           <div class="stat-box">
             <div class="stat-left">
-              <span class="stat-label">Winning Score</span>
+              <span class="stat-label" id="stat1Label">Winning Score</span>
               <span class="stat-sub" id="marginLabel">Champions</span>
             </div>
             <span class="stat-value" id="winScore">—</span>
           </div>
           <div class="stat-box">
             <div class="stat-left">
-              <span class="stat-label">Crowd Cheers</span>
-              <span class="stat-sub">Fan Support</span>
+              <span class="stat-label" id="stat2Label">Crowd Cheers</span>
+              <span class="stat-sub" id="stat2Sub">Fan Support</span>
             </div>
             <span class="stat-value" id="winCheers">—</span>
           </div>
           <div class="stat-box">
             <div class="stat-left">
-              <span class="stat-label">Runner-Up</span>
+              <span class="stat-label" id="stat3Label">Runner-Up</span>
               <span class="stat-sub" id="runnerName">Red Mustang</span>
             </div>
             <span class="stat-value" id="runnerScore">—</span>
@@ -255,18 +344,28 @@
   <script>
     var CFG = window.APP_CONFIG || {};
     var API_URL = CFG.API_URL || 'https://script.google.com/macros/s/AKfycbyX9LX737mR7MltLIpqD1z-UXkeBQnTji7fIYX_RetACEdDCVs_i7wrdkabplqEE2NU/exec';
+    var activeEventTitle = CFG.DEFAULT_TITLE || '2027 Annual Sports Meet';
+    var activeEventSubtitle = CFG.DEFAULT_SUBTITLE || 'House Championship';
 
-    function setEventLabels(title, subtitle) {
-      if (!title) return;
-      document.title = title + ' — House Champions!';
-      document.getElementById('eventPill').textContent = '🏆 ' + title.toUpperCase() + ' FINALE';
-      document.getElementById('winnerSub').textContent = title + (subtitle ? (' • ' + subtitle) : '') + ' Winners';
-      document.getElementById('footerText').textContent = title + ' • Victory Celebration';
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, function(ch) {
+        return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch];
+      });
     }
 
-    if (CFG.DEFAULT_TITLE) {
-      setEventLabels(CFG.DEFAULT_TITLE, CFG.DEFAULT_SUBTITLE || 'House Championship');
+    function setEventLabels(title, subtitle, isTie) {
+      if (title) activeEventTitle = title;
+      if (subtitle !== undefined) activeEventSubtitle = subtitle;
+      document.title = activeEventTitle + (isTie ? ' — Co-Champions!' : ' — House Champions!');
+      document.getElementById('eventPill').textContent = '🏆 ' + activeEventTitle.toUpperCase() + ' FINALE';
+      document.getElementById('winnerSub').textContent =
+        activeEventTitle +
+        (activeEventSubtitle ? (' • ' + activeEventSubtitle) : '') +
+        (isTie ? ' Co-Champions' : ' Winners');
+      document.getElementById('footerText').textContent = activeEventTitle + ' • Victory Celebration';
     }
+
+    setEventLabels(activeEventTitle, activeEventSubtitle, false);
 
     var THEME_ORDER = ['auto', 'light', 'dark', 'bw'];
     var THEME_LABELS = { auto: '◐ Auto', light: '☀ Light', dark: '☾ Dark', bw: '◑ B&W TV' };
@@ -275,11 +374,17 @@
 
     function getResolvedTheme(m) { return m === 'auto' ? ((systemLightQuery && systemLightQuery.matches) ? 'light' : 'dark') : m; }
     function updateMetaThemeColor(resolved) {
-      var isRed = document.documentElement.getAttribute('data-winner') === 'B';
+      var winnerState = document.documentElement.getAttribute('data-winner');
       var color = '#090b10';
       if (resolved === 'bw') color = '#ffffff';
-      else if (resolved === 'light') color = isRed ? '#ffe4e6' : '#fffbeb';
-      else color = isRed ? '#0d0406' : '#090b10';
+      else if (resolved === 'light') {
+        if (winnerState === 'B') color = '#ffe4e6';
+        else if (winnerState === 'TIE') color = '#fef3c7';
+        else color = '#fffbeb';
+      } else {
+        if (winnerState === 'B') color = '#0d0406';
+        else color = '#090b10';
+      }
       document.getElementById('metaThemeColor').setAttribute('content', color);
     }
     function applyTheme(mode) {
@@ -307,6 +412,7 @@
     var canvas = document.getElementById('confettiCanvas'), ctx = canvas.getContext('2d'), W = 0, H = 0;
     var GOLD_PALETTE = ['#FDE047', '#F59E0B', '#FFFBEB', '#FBBF24', '#D97706', '#FFFFFF'];
     var RED_PALETTE  = ['#FF1E1E', '#EF4444', '#DC2626', '#FF4D4D', '#B91C1C', '#FFFFFF'];
+    var TIE_PALETTE  = ['#FDE047', '#FF1E1E', '#F59E0B', '#EF4444', '#FBBF24', '#DC2626', '#FFFFFF'];
     var PALETTE = GOLD_PALETTE;
     var ambientPieces = [], burstPieces = [];
 
@@ -400,41 +506,78 @@
 
     window.handleChampionData = function(data) {
       if (!data || data.error) return;
-      if (data.eventTitle) {
-        setEventLabels(data.eventTitle, data.eventSubtitle);
-      }
       var nameA = data.teamA || 'Golden Stallion', nameB = data.teamB || 'Red Mustang';
       var scoreA = Number(data.scoreA) || 0, scoreB = Number(data.scoreB) || 0;
       var cheersA = Number(data.cheersA) || 0, cheersB = Number(data.cheersB) || 0;
+      var isTie = scoreA === scoreB;
+      var nextWinner = isTie ? 'TIE' : (scoreB > scoreA ? 'B' : 'A');
+      var winnerChanged = document.documentElement.getAttribute('data-winner') !== nextWinner;
 
-      if (scoreB > scoreA) {
-        var switchedToRed = document.documentElement.getAttribute('data-winner') !== 'B';
-        document.documentElement.setAttribute('data-winner', 'B');
+      document.documentElement.setAttribute('data-winner', nextWinner);
+      setEventLabels(data.eventTitle || activeEventTitle, data.eventSubtitle !== undefined ? data.eventSubtitle : activeEventSubtitle, isTie);
+
+      var titleEl = document.getElementById('winnerTitle');
+      var badgeEl = document.getElementById('champBadge');
+
+      if (isTie) {
+        PALETTE = TIE_PALETTE;
+        badgeEl.textContent = '★ CO-CHAMPIONS ★';
+        titleEl.classList.add('is-tie');
+        titleEl.innerHTML =
+          '<span class="tie-gold">' + escapeHtml(nameA.toUpperCase()) + '</span>' +
+          '<span class="tie-amp">&amp;</span>' +
+          '<span class="tie-red">' + escapeHtml(nameB.toUpperCase()) + '</span>';
+
+        document.getElementById('stat1Label').textContent = nameA;
+        document.getElementById('marginLabel').textContent = 'Tied Points';
+        document.getElementById('winScore').textContent = scoreA.toLocaleString();
+
+        document.getElementById('stat2Label').textContent = 'Crowd Cheers';
+        document.getElementById('stat2Sub').textContent = cheersA.toLocaleString() + ' • ' + cheersB.toLocaleString();
+        document.getElementById('winCheers').textContent = (cheersA + cheersB).toLocaleString();
+
+        document.getElementById('stat3Label').textContent = nameB;
+        document.getElementById('runnerName').textContent = 'Tied Points';
+        document.getElementById('runnerScore').textContent = scoreB.toLocaleString();
+      } else if (scoreB > scoreA) {
         PALETTE = RED_PALETTE;
-        if (switchedToRed) {
-          recolorAmbientConfetti();
-          updateMetaThemeColor(getResolvedTheme(selectedThemeMode));
-        }
-        document.getElementById('winnerTitle').textContent = nameB.toUpperCase();
+        badgeEl.textContent = '★ HOUSE CHAMPIONS ★';
+        titleEl.classList.remove('is-tie');
+        titleEl.textContent = nameB.toUpperCase();
+
+        document.getElementById('stat1Label').textContent = 'Winning Score';
+        document.getElementById('marginLabel').textContent = 'Won by ' + (scoreB - scoreA) + ' Pts';
         document.getElementById('winScore').textContent = scoreB.toLocaleString();
+
+        document.getElementById('stat2Label').textContent = 'Crowd Cheers';
+        document.getElementById('stat2Sub').textContent = 'Fan Support';
         document.getElementById('winCheers').textContent = cheersB.toLocaleString();
+
+        document.getElementById('stat3Label').textContent = 'Runner-Up';
         document.getElementById('runnerName').textContent = nameA;
         document.getElementById('runnerScore').textContent = scoreA.toLocaleString();
-        document.getElementById('marginLabel').textContent = 'Won by ' + (scoreB - scoreA) + ' Pts';
       } else {
-        var switchedToGold = document.documentElement.getAttribute('data-winner') !== 'A';
-        document.documentElement.setAttribute('data-winner', 'A');
         PALETTE = GOLD_PALETTE;
-        if (switchedToGold) {
-          recolorAmbientConfetti();
-          updateMetaThemeColor(getResolvedTheme(selectedThemeMode));
-        }
-        document.getElementById('winnerTitle').textContent = nameA.toUpperCase();
+        badgeEl.textContent = '★ HOUSE CHAMPIONS ★';
+        titleEl.classList.remove('is-tie');
+        titleEl.textContent = nameA.toUpperCase();
+
+        document.getElementById('stat1Label').textContent = 'Winning Score';
+        document.getElementById('marginLabel').textContent = 'Won by ' + (scoreA - scoreB) + ' Pts';
         document.getElementById('winScore').textContent = scoreA.toLocaleString();
+
+        document.getElementById('stat2Label').textContent = 'Crowd Cheers';
+        document.getElementById('stat2Sub').textContent = 'Fan Support';
         document.getElementById('winCheers').textContent = cheersA.toLocaleString();
+
+        document.getElementById('stat3Label').textContent = 'Runner-Up';
         document.getElementById('runnerName').textContent = nameB;
         document.getElementById('runnerScore').textContent = scoreB.toLocaleString();
-        document.getElementById('marginLabel').textContent = scoreA > scoreB ? ('Won by ' + (scoreA - scoreB) + ' Pts') : 'Champions';
+      }
+
+      if (winnerChanged) {
+        recolorAmbientConfetti();
+        updateMetaThemeColor(getResolvedTheme(selectedThemeMode));
       }
     };
     window.addEventListener('message', function(ev) {

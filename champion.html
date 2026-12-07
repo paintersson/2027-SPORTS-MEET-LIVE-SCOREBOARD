@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" id="metaThemeColor" content="#090b10" />
+  <title>2027 Annual Sport - Meet — House Champions!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Oswald:wght@700&display=swap" rel="stylesheet">
+  <style>
+    :root, [data-theme="dark"] {
+      --bg-canvas: radial-gradient(circle at 50% 25%, #2b2108 0%, #11131a 52%, #07080c 100%);
+      --bg-solid: #090b10; --text-main: #ffffff; --text-muted: #cbd5e1;
+      --pill-bg: rgba(255, 255, 255, 0.08); --pill-border: rgba(245, 184, 0, 0.35); --pill-text: #fef3c7;
+      --card-bg: linear-gradient(165deg, rgba(30, 26, 18, 0.88) 0%, rgba(13, 15, 22, 0.94) 100%);
+      --card-border: rgba(251, 191, 36, 0.65);
+      --card-shadow: 0 28px 80px rgba(0, 0, 0, 0.75), 0 0 90px rgba(245, 184, 0, 0.22);
+      --badge-bg: rgba(245, 158, 11, 0.24); --badge-border: rgba(251, 191, 36, 0.65); --badge-text: #fde68a;
+      --hero-grad: linear-gradient(180deg, #ffffff 10%, #fde68a 48%, #f59e0b 95%);
+      --hero-shadow: drop-shadow(0 8px 28px rgba(245, 184, 0, 0.38));
+      --stat-bg: rgba(255, 255, 255, 0.05); --stat-border: rgba(245, 184, 0, 0.28);
+      --stat-label: #fcd34d; --stat-value: #ffffff; --stat-sub: #fde68a;
+      --btn-bg: linear-gradient(135deg, #f59e0b 0%, #fde047 50%, #d97706 100%); --btn-text: #1c1100;
+      --ray-color: rgba(251, 191, 36, 0.12);
+    }
+    [data-theme="light"] {
+      --bg-canvas: radial-gradient(circle at 50% 20%, #fffbeb 0%, #fef3c7 45%, #f8fafc 100%);
+      --bg-solid: #fffbeb; --text-main: #0f172a; --text-muted: #475569;
+      --pill-bg: rgba(255, 255, 255, 0.9); --pill-border: #d97706; --pill-text: #78350f;
+      --card-bg: rgba(255, 255, 255, 0.94); --card-border: #f59e0b;
+      --card-shadow: 0 24px 65px rgba(180, 83, 9, 0.18);
+      --badge-bg: #fef3c7; --badge-border: #f59e0b; --badge-text: #92400e;
+      --hero-grad: linear-gradient(180deg, #78350f 5%, #b45309 50%, #d97706 95%);
+      --hero-shadow: drop-shadow(0 4px 12px rgba(217, 119, 6, 0.2));
+      --stat-bg: #fffbeb; --stat-border: #fcd34d;
+      --stat-label: #92400e; --stat-value: #0f172a; --stat-sub: #b45309;
+      --btn-bg: linear-gradient(135deg, #f59e0b 0%, #fbbf24 55%, #d97706 100%); --btn-text: #1c1100;
+      --ray-color: rgba(245, 158, 11, 0.16);
+    }
+    [data-theme="bw"] {
+      --bg-canvas: #ffffff; --bg-solid: #ffffff; --text-main: #000000; --text-muted: #000000;
+      --pill-bg: #ffffff; --pill-border: #000000; --pill-text: #000000;
+      --card-bg: #ffffff; --card-border: #000000; --card-shadow: none;
+      --badge-bg: #000000; --badge-border: #000000; --badge-text: #ffffff;
+      --hero-grad: linear-gradient(180deg, #000000 0%, #000000 100%); --hero-shadow: none;
+      --stat-bg: #ffffff; --stat-border: #000000;
+      --stat-label: #000000; --stat-value: #000000; --stat-sub: #000000;
+      --btn-bg: #000000; --btn-text: #ffffff; --ray-color: rgba(0, 0, 0, 0.05);
+    }
+    /* Crimson accents when Red Mustang wins in dark/light mode */
+    [data-winner="B"][data-theme="dark"] {
+      --bg-canvas: radial-gradient(circle at 50% 25%, #2e0d0d 0%, #11131a 52%, #07080c 100%);
+      --card-border: rgba(248, 113, 113, 0.65);
+      --hero-grad: linear-gradient(180deg, #ffffff 10%, #fecaca 48%, #ef4444 95%);
+      --badge-bg: rgba(220, 38, 38, 0.24); --badge-border: rgba(248, 113, 113, 0.65); --badge-text: #fecaca;
+      --stat-border: rgba(248, 113, 113, 0.35); --stat-label: #fca5a5; --stat-sub: #fecaca;
+    }
+    [data-winner="B"][data-theme="light"] {
+      --bg-canvas: radial-gradient(circle at 50% 20%, #fef2f2 0%, #fee2e2 45%, #f8fafc 100%);
+      --card-border: #ef4444;
+      --hero-grad: linear-gradient(180deg, #7f1d1d 5%, #b91c1c 50%, #dc2626 95%);
+      --badge-bg: #fee2e2; --badge-border: #ef4444; --badge-text: #991b1b;
+      --stat-bg: #fef2f2; --stat-border: #fca5a5; --stat-label: #991b1b; --stat-sub: #b91c1c;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      background: var(--bg-canvas); background-color: var(--bg-solid); color: var(--text-main);
+      font-family: 'Montserrat', sans-serif; height: 100vh; height: 100dvh; width: 100vw;
+      overflow: hidden; display: flex; flex-direction: column; justify-content: space-between;
+      padding: 2vh 3vw 2.2vh; user-select: none; position: relative;
+    }
+    #confettiCanvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 20; }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; z-index: 10; flex-shrink: 0; }
+    .event-pill {
+      display: inline-flex; align-items: center; gap: 0.45rem; background: var(--pill-bg);
+      border: 1.5px solid var(--pill-border); color: var(--pill-text); padding: 0.4rem 0.9rem;
+      border-radius: 999px; font-size: clamp(0.68rem, 1.5vw, 0.82rem); font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase;
+    }
+    .hdr-actions { display: flex; align-items: center; gap: 0.45rem; }
+    .hdr-btn {
+      background: var(--pill-bg); border: 1.5px solid var(--pill-border); color: var(--pill-text);
+      padding: 0.4rem 0.8rem; border-radius: 8px; font-family: inherit; font-size: 0.76rem; font-weight: 700; cursor: pointer;
+    }
+    main { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 0; z-index: 10; padding: 1vh 0; }
+    .success-card {
+      position: relative; width: 100%; max-width: 820px; max-height: 100%; background: var(--card-bg);
+      border: 3px solid var(--card-border); border-radius: 30px; box-shadow: var(--card-shadow);
+      padding: clamp(1.2rem, 3.2vh, 2.4rem) clamp(1.1rem, 3.5vw, 2.8rem);
+      display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+      text-align: center; overflow: hidden; animation: cardEntrance 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    @keyframes cardEntrance { 0% { opacity: 0; transform: translateY(24px) scale(0.94); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
+    .sunburst {
+      position: absolute; top: -12%; left: 50%; width: 520px; height: 520px; margin-left: -260px;
+      background: repeating-conic-gradient(from 0deg, var(--ray-color) 0deg 12deg, transparent 12deg 24deg);
+      border-radius: 50%; mask-image: radial-gradient(circle, rgba(0,0,0,0.9) 0%, transparent 68%);
+      -webkit-mask-image: radial-gradient(circle, rgba(0,0,0,0.9) 0%, transparent 68%);
+      animation: spinRays 28s linear infinite; pointer-events: none; z-index: 0;
+    }
+    @keyframes spinRays { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .card-content { position: relative; z-index: 2; width: 100%; display: flex; flex-direction: column; align-items: center; gap: clamp(0.55rem, 1.6vh, 1.2rem); }
+    .trophy-wrap { width: clamp(64px, 11vh, 108px); height: clamp(64px, 11vh, 108px); animation: trophyFloat 3.2s ease-in-out infinite; }
+    @keyframes trophyFloat { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-6px) scale(1.03); } }
+    .champion-badge {
+      display: inline-flex; align-items: center; gap: 0.45rem; background: var(--badge-bg);
+      border: 1.5px solid var(--badge-border); color: var(--badge-text); padding: 0.35rem 1.1rem;
+      border-radius: 999px; font-size: clamp(0.68rem, 1.4vw, 0.88rem); font-weight: 900; letter-spacing: 0.22em; text-transform: uppercase;
+    }
+    .winner-name {
+      font-size: clamp(2rem, 5.8vw, 4.4rem); font-weight: 900; line-height: 1.02; letter-spacing: 0.06em;
+      text-transform: uppercase; background: var(--hero-grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; filter: var(--hero-shadow);
+    }
+    .winner-sub { font-size: clamp(0.75rem, 1.6vw, 1.05rem); font-weight: 700; color: var(--text-muted); letter-spacing: 0.14em; text-transform: uppercase; }
+    .stats-grid { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(0.5rem, 1.5vw, 1rem); margin-top: 0.3vh; }
+    .stat-box {
+      background: var(--stat-bg); border: 1.5px solid var(--stat-border); border-radius: 18px;
+      padding: clamp(0.6rem, 1.4vh, 1rem) 0.6rem; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    }
+    .stat-label { font-size: clamp(0.56rem, 1.1vw, 0.72rem); font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--stat-label); }
+    .stat-value { font-family: 'Oswald', sans-serif; font-size: clamp(1.5rem, 3.6vw, 2.6rem); font-weight: 700; line-height: 1.05; color: var(--stat-value); }
+    .stat-sub { font-size: clamp(0.56rem, 1vw, 0.7rem); font-weight: 700; color: var(--stat-sub); letter-spacing: 0.06em; text-transform: uppercase; }
+    .celebrate-btn {
+      margin-top: 0.4vh; background: var(--btn-bg); color: var(--btn-text); border: none; border-radius: 14px;
+      padding: clamp(0.7rem, 1.5vh, 0.95rem) clamp(1.4rem, 3vw, 2.2rem); font-family: inherit;
+      font-size: clamp(0.8rem, 1.5vw, 1rem); font-weight: 900; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer;
+    }
+    .celebrate-btn:active { transform: scale(0.95); }
+    footer { text-align: center; font-size: clamp(0.62rem, 1.2vw, 0.75rem); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); z-index: 10; }
+    @media (max-aspect-ratio: 1/1) {
+      .stats-grid { grid-template-columns: 1fr; gap: 0.55rem; }
+      .stat-box { flex-direction: row; justify-content: space-between; padding: 0.65rem 1rem; border-radius: 14px; }
+      .stat-left { display: flex; flex-direction: column; align-items: flex-start; text-align: left; }
+      .fs-label { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confettiCanvas"></canvas>
+
+  <header>
+    <div class="event-pill">🏆 JAZBA '26 FINALE</div>
+    <div class="hdr-actions">
+      <button class="hdr-btn" id="themeBtn" onclick="cycleTheme()">◐ Auto</button>
+      <button class="hdr-btn" id="fsBtn" onclick="toggleFullscreen()">⛶ <span class="fs-label">Fullscreen</span></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="success-card" onclick="launchBurst()">
+      <div class="sunburst"></div>
+      <div class="card-content">
+        <div class="trophy-wrap">
+          <svg viewBox="0 0 120 120" width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="goldCup" x1="20" y1="15" x2="100" y2="95" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FFFBEB"/><stop offset="35%" stop-color="#FDE047"/>
+                <stop offset="70%" stop-color="#F59E0B"/><stop offset="100%" stop-color="#B45309"/>
+              </linearGradient>
+              <linearGradient id="goldBase" x1="35" y1="88" x2="85" y2="112" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#78350F"/><stop offset="50%" stop-color="#F59E0B"/><stop offset="100%" stop-color="#451A03"/>
+              </linearGradient>
+            </defs>
+            <path d="M34 30H20C14.5 30 10 34.5 10 40V46C10 56.5 18.5 65 29 65H36" stroke="url(#goldCup)" stroke-width="7" stroke-linecap="round"/>
+            <path d="M86 30H100C105.5 30 110 34.5 110 40V46C110 56.5 101.5 65 91 65H84" stroke="url(#goldCup)" stroke-width="7" stroke-linecap="round"/>
+            <path d="M32 20H88V48C88 65.6731 75.464 80 60 80C44.536 80 32 65.6731 32 48V20Z" fill="url(#goldCup)"/>
+            <rect x="28" y="16" width="64" height="7" rx="3.5" fill="#FEF08A"/>
+            <path d="M53 79H67L70 94H50L53 79Z" fill="url(#goldCup)"/>
+            <rect x="38" y="93" width="44" height="8" rx="3" fill="url(#goldBase)"/>
+            <rect x="31" y="101" width="58" height="10" rx="4" fill="url(#goldBase)"/>
+            <path d="M60 34L63.8 42.2L72.8 43.3L66.1 49.5L67.9 58.4L60 54L52.1 58.4L53.9 49.5L47.2 43.3L56.2 42.2L60 34Z" fill="#78350F" opacity="0.55"/>
+          </svg>
+        </div>
+
+        <div class="champion-badge" id="champBadge">★ HOUSE CHAMPIONS ★</div>
+        <h1 class="winner-name" id="winnerTitle">GOLDEN STALLION</h1>
+        <p class="winner-sub">Jazba '26 House Championship Winners</p>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-left"><span class="stat-label">Winning Score</span><span class="stat-sub" id="marginLabel">Champions</span></div>
+            <span class="stat-value" id="winScore">—</span>
+          </div>
+          <div class="stat-box">
+            <div class="stat-left"><span class="stat-label">Crowd Cheers</span><span class="stat-sub">Fan Support</span></div>
+            <span class="stat-value" id="winCheers">—</span>
+          </div>
+          <div class="stat-box">
+            <div class="stat-left"><span class="stat-label">Runner-Up</span><span class="stat-sub" id="runnerName">Red Mustang</span></div>
+            <span class="stat-value" id="runnerScore">—</span>
+          </div>
+        </div>
+
+        <button class="celebrate-btn" onclick="event.stopPropagation(); launchBurst();">🎉 Celebrate Victory</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>Jazba '26 • Victory Celebration</footer>
+
+  <script>
+    var API_URL = 'https://script.google.com/macros/s/AKfycbzffZFzQaA89s5pbrtFKxHdnZWgHpS_ovj2HUp8yW3hbFrJErQy3-nLk3f-RVK3kLUE/exec';
+    var THEME_ORDER = ['auto', 'light', 'dark', 'bw'];
+    var THEME_LABELS = { auto: '◐ Auto', light: '☀ Light', dark: '☾ Dark', bw: '◑ B&W TV' };
+    var THEME_META_COLORS = { dark: '#090b10', light: '#fffbeb', bw: '#ffffff' };
+    var selectedThemeMode = 'auto';
+    var systemLightQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
+
+    function getResolvedTheme(m) { return m === 'auto' ? ((systemLightQuery && systemLightQuery.matches) ? 'light' : 'dark') : m; }
+    function applyTheme(mode) {
+      selectedThemeMode = THEME_ORDER.indexOf(mode) !== -1 ? mode : 'auto';
+      var r = getResolvedTheme(selectedThemeMode);
+      document.documentElement.setAttribute('data-theme', r);
+      document.getElementById('metaThemeColor').setAttribute('content', THEME_META_COLORS[r] || '#090b10');
+      document.getElementById('themeBtn').textContent = THEME_LABELS[selectedThemeMode];
+    }
+    function cycleTheme() {
+      var next = THEME_ORDER[(THEME_ORDER.indexOf(selectedThemeMode) + 1) % THEME_ORDER.length];
+      try { localStorage.setItem('jazba26_theme', next); } catch (e) {}
+      applyTheme(next);
+    }
+    (function initTheme() {
+      var urlMode = null, savedMode = null;
+      try { urlMode = new URLSearchParams(window.location.search).get('theme'); } catch (e) {}
+      try { savedMode = localStorage.getItem('jazba26_theme'); } catch (e) {}
+      applyTheme(urlMode || savedMode || 'auto');
+    })();
+
+    var canvas = document.getElementById('confettiCanvas'), ctx = canvas.getContext('2d'), W = 0, H = 0;
+    var PALETTE = ['#FDE047', '#F59E0B', '#FFFBEB', '#FBBF24', '#D97706', '#FFFFFF'];
+    var ambientPieces = [], burstPieces = [];
+
+    function resizeCanvas() { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
+    window.addEventListener('resize', resizeCanvas); resizeCanvas();
+
+    function createAmbientPiece(randomY) {
+      var shapes = ['rect', 'rect', 'ribbon', 'star'];
+      return {
+        x: Math.random() * W, y: randomY ? Math.random() * H : -20 - Math.random() * 80,
+        w: 7 + Math.random() * 8, h: 4 + Math.random() * 5,
+        color: PALETTE[Math.floor(Math.random() * PALETTE.length)],
+        shape: shapes[Math.floor(Math.random() * shapes.length)],
+        vy: 1.3 + Math.random() * 2.1, vx: (Math.random() - 0.5) * 1.1,
+        swayAmp: 0.6 + Math.random() * 1.2, swayFreq: 0.015 + Math.random() * 0.025,
+        phase: Math.random() * Math.PI * 2, angle: Math.random() * Math.PI * 2,
+        spin: (Math.random() - 0.5) * 0.1, tilt: Math.random() * Math.PI * 2, tiltSpeed: 0.04 + Math.random() * 0.06
+      };
+    }
+    function initConfetti() {
+      var count = W < 640 ? 75 : 130;
+      ambientPieces = [];
+      for (var i = 0; i < count; i++) ambientPieces.push(createAmbientPiece(true));
+    }
+    function launchBurst() {
+      if (navigator.vibrate) try { navigator.vibrate([20, 30, 20]); } catch (e) {}
+      var perSide = W < 640 ? 22 : 36;
+      for (var side = 0; side < 2; side++) {
+        var ox = side === 0 ? W * 0.15 : W * 0.85, oy = H * 0.88;
+        for (var i = 0; i < perSide; i++) {
+          var angle = (side === 0 ? -Math.PI * 0.36 : -Math.PI * 0.64) + (Math.random() - 0.5) * 0.95;
+          var speed = (H * 0.016) + Math.random() * (H * 0.014);
+          burstPieces.push({
+            x: ox, y: oy, w: 8 + Math.random() * 7, h: 5 + Math.random() * 4,
+            color: PALETTE[Math.floor(Math.random() * PALETTE.length)],
+            shape: Math.random() < 0.25 ? 'star' : 'rect',
+            vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed,
+            gravity: 0.34, drag: 0.985, angle: Math.random() * Math.PI * 2,
+            spin: (Math.random() - 0.5) * 0.18, tilt: Math.random() * Math.PI * 2,
+            tiltSpeed: 0.08 + Math.random() * 0.08, alpha: 1, decay: 0.008 + Math.random() * 0.006
+          });
+        }
+      }
+    }
+    function drawStar(c, r) {
+      c.beginPath();
+      for (var i = 0; i < 4; i++) {
+        var oa = (i * Math.PI) / 2, ia = oa + Math.PI / 4;
+        if (i === 0) c.moveTo(Math.cos(oa) * r, Math.sin(oa) * r); else c.lineTo(Math.cos(oa) * r, Math.sin(oa) * r);
+        c.lineTo(Math.cos(ia) * (r * 0.35), Math.sin(ia) * (r * 0.35));
+      }
+      c.closePath(); c.fill();
+    }
+    function drawPiece(p, alpha) {
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.angle);
+      ctx.scale(1, Math.max(0.22, Math.abs(Math.cos(p.tilt))));
+      ctx.fillStyle = getResolvedTheme(selectedThemeMode) === 'bw' ? '#000000' : p.color;
+      if (p.shape === 'star') drawStar(ctx, p.w * 0.72);
+      else if (p.shape === 'ribbon') ctx.fillRect(-p.w * 0.75, -p.h * 0.3, p.w * 1.5, p.h * 0.6);
+      else ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      ctx.restore();
+    }
+    function loopConfetti() {
+      ctx.clearRect(0, 0, W, H);
+      for (var i = 0; i < ambientPieces.length; i++) {
+        var p = ambientPieces[i];
+        p.phase += p.swayFreq; p.x += p.vx + Math.sin(p.phase) * p.swayAmp; p.y += p.vy;
+        p.angle += p.spin; p.tilt += p.tiltSpeed;
+        if (p.x < -20) p.x = W + 20; if (p.x > W + 20) p.x = -20;
+        if (p.y > H + 20) ambientPieces[i] = createAmbientPiece(false);
+        drawPiece(p, 0.92);
+      }
+      for (var j = burstPieces.length - 1; j >= 0; j--) {
+        var b = burstPieces[j];
+        b.vx *= b.drag; b.vy = b.vy * b.drag + b.gravity; b.x += b.vx; b.y += b.vy;
+        b.angle += b.spin; b.tilt += b.tiltSpeed; b.alpha -= b.decay;
+        if (b.alpha <= 0 || b.y > H + 40) burstPieces.splice(j, 1); else drawPiece(b, b.alpha);
+      }
+      requestAnimationFrame(loopConfetti);
+    }
+    initConfetti(); loopConfetti();
+    setTimeout(launchBurst, 350); setInterval(launchBurst, 5000);
+
+    window.handleChampionData = function(data) {
+      if (!data || data.error) return;
+      var nameA = data.teamA || 'Golden Stallion', nameB = data.teamB || 'Red Mustang';
+      var scoreA = Number(data.scoreA) || 0, scoreB = Number(data.scoreB) || 0;
+      var cheersA = Number(data.cheersA) || 0, cheersB = Number(data.cheersB) || 0;
+
+      if (scoreB > scoreA) {
+        document.documentElement.setAttribute('data-winner', 'B');
+        PALETTE = ['#F87171', '#EF4444', '#FDE047', '#FCA5A5', '#DC2626', '#FFFFFF'];
+        document.getElementById('winnerTitle').textContent = nameB.toUpperCase();
+        document.getElementById('winScore').textContent = scoreB.toLocaleString();
+        document.getElementById('winCheers').textContent = cheersB.toLocaleString();
+        document.getElementById('runnerName').textContent = nameA;
+        document.getElementById('runnerScore').textContent = scoreA.toLocaleString();
+        document.getElementById('marginLabel').textContent = 'Won by ' + (scoreB - scoreA) + ' Pts';
+      } else {
+        document.documentElement.setAttribute('data-winner', 'A');
+        PALETTE = ['#FDE047', '#F59E0B', '#FFFBEB', '#FBBF24', '#D97706', '#FFFFFF'];
+        document.getElementById('winnerTitle').textContent = nameA.toUpperCase();
+        document.getElementById('winScore').textContent = scoreA.toLocaleString();
+        document.getElementById('winCheers').textContent = cheersA.toLocaleString();
+        document.getElementById('runnerName').textContent = nameB;
+        document.getElementById('runnerScore').textContent = scoreB.toLocaleString();
+        document.getElementById('marginLabel').textContent = scoreA > scoreB ? ('Won by ' + (scoreA - scoreB) + ' Pts') : 'Champions';
+      }
+    };
+    window.addEventListener('message', function(ev) {
+      if (ev.data && ev.data.type === 'JAZBA_DATA') handleChampionData(ev.data.payload);
+    });
+    function fetchFinalStats() {
+      var old = document.getElementById('champ-poll'); if (old) old.remove();
+      var s = document.createElement('script'); s.id = 'champ-poll'; s.src = API_URL + '?callback=handleChampionData&t=' + Date.now();
+      document.body.appendChild(s);
+    }
+    function toggleFullscreen() {
+      var el = document.documentElement;
+      if (!document.fullscreenElement) { if (el.requestFullscreen) el.requestFullscreen().catch(function() {}); }
+      else { if (document.exitFullscreen) document.exitFullscreen().catch(function() {}); }
+    }
+    if (!document.documentElement.requestFullscreen) document.getElementById('fsBtn').style.display = 'none';
+    document.addEventListener('keydown', function(e) {
+      if (e.key.toLowerCase() === 'f') toggleFullscreen();
+      if (e.key.toLowerCase() === 't') cycleTheme();
+      if (e.key === ' ') launchBurst();
+    });
+    fetchFinalStats();
+  </script>
+</body>
+</html>

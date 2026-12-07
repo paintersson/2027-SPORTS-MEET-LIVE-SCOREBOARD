@@ -12,6 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Oswald:wght@700&display=swap" rel="stylesheet">
   <style>
+    /* ================= GOLD CHAMPIONS (DEFAULT) ================= */
     :root, [data-theme="dark"] {
       --bg-canvas: radial-gradient(circle at 50% 25%, #2b2108 0%, #11131a 52%, #07080c 100%);
       --bg-solid: #090b10; --text-main: #ffffff; --text-muted: #cbd5e1;
@@ -25,7 +26,9 @@
       --stat-bg: rgba(255, 255, 255, 0.05); --stat-border: rgba(245, 184, 0, 0.28);
       --stat-label: #fcd34d; --stat-value: #ffffff; --stat-sub: #fde68a;
       --btn-bg: linear-gradient(135deg, #f59e0b 0%, #fde047 50%, #d97706 100%); --btn-text: #1c1100;
+      --btn-shadow: 0 10px 28px rgba(245, 158, 11, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.65);
       --ray-color: rgba(251, 191, 36, 0.12);
+      --trophy-shadow: drop-shadow(0 10px 24px rgba(245, 184, 0, 0.42));
     }
     [data-theme="light"] {
       --bg-canvas: radial-gradient(circle at 50% 20%, #fffbeb 0%, #fef3c7 45%, #f8fafc 100%);
@@ -39,8 +42,48 @@
       --stat-bg: #fffbeb; --stat-border: #fcd34d;
       --stat-label: #92400e; --stat-value: #0f172a; --stat-sub: #b45309;
       --btn-bg: linear-gradient(135deg, #f59e0b 0%, #fbbf24 55%, #d97706 100%); --btn-text: #1c1100;
+      --btn-shadow: 0 8px 22px rgba(217, 119, 6, 0.32);
       --ray-color: rgba(245, 158, 11, 0.16);
+      --trophy-shadow: drop-shadow(0 8px 18px rgba(217, 119, 6, 0.3));
     }
+
+    /* ================= SATURATED CRIMSON RED CHAMPIONS ================= */
+    [data-winner="B"][data-theme="dark"] {
+      --bg-canvas: radial-gradient(circle at 50% 22%, #5c0a0e 0%, #24070b 48%, #0b0406 100%);
+      --bg-solid: #0d0406; --text-main: #ffffff; --text-muted: #fecdd3;
+      --pill-bg: rgba(220, 38, 38, 0.18); --pill-border: rgba(248, 113, 113, 0.6); --pill-text: #fecaca;
+      --card-bg: linear-gradient(165deg, rgba(58, 12, 16, 0.92) 0%, rgba(22, 6, 9, 0.96) 100%);
+      --card-border: #ef4444;
+      --card-shadow: 0 28px 80px rgba(0, 0, 0, 0.8), 0 0 115px rgba(239, 68, 68, 0.4), inset 0 0 70px rgba(220, 38, 38, 0.16);
+      --badge-bg: rgba(220, 38, 38, 0.36); --badge-border: #f87171; --badge-text: #fee2e2;
+      --hero-grad: linear-gradient(180deg, #ffffff 8%, #ff7a7a 44%, #ef4444 95%);
+      --hero-shadow: drop-shadow(0 8px 32px rgba(239, 68, 68, 0.58));
+      --stat-bg: rgba(220, 38, 38, 0.14); --stat-border: rgba(248, 113, 113, 0.5);
+      --stat-label: #ff7a7a; --stat-value: #ffffff; --stat-sub: #fca5a5;
+      --btn-bg: linear-gradient(135deg, #dc2626 0%, #ef4444 50%, #991b1b 100%); --btn-text: #ffffff;
+      --btn-shadow: 0 10px 30px rgba(220, 38, 38, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      --ray-color: rgba(239, 68, 68, 0.2);
+      --trophy-shadow: drop-shadow(0 10px 28px rgba(239, 68, 68, 0.55));
+    }
+    [data-winner="B"][data-theme="light"] {
+      --bg-canvas: radial-gradient(circle at 50% 18%, #ffe4e6 0%, #fecaca 45%, #fff1f2 100%);
+      --bg-solid: #ffe4e6; --text-main: #450a0a; --text-muted: #7f1d1d;
+      --pill-bg: rgba(255, 255, 255, 0.92); --pill-border: #dc2626; --pill-text: #991b1b;
+      --card-bg: linear-gradient(180deg, #ffffff 0%, #fff1f2 100%);
+      --card-border: #dc2626;
+      --card-shadow: 0 24px 65px rgba(220, 38, 38, 0.28), 0 0 0 1px rgba(220, 38, 38, 0.22);
+      --badge-bg: #fee2e2; --badge-border: #dc2626; --badge-text: #991b1b;
+      --hero-grad: linear-gradient(180deg, #7f1d1d 5%, #b91c1c 48%, #ef4444 95%);
+      --hero-shadow: drop-shadow(0 4px 16px rgba(220, 38, 38, 0.3));
+      --stat-bg: #fee2e2; --stat-border: #f87171;
+      --stat-label: #991b1b; --stat-value: #450a0a; --stat-sub: #b91c1c;
+      --btn-bg: linear-gradient(135deg, #dc2626 0%, #ef4444 55%, #b91c1c 100%); --btn-text: #ffffff;
+      --btn-shadow: 0 8px 24px rgba(220, 38, 38, 0.4);
+      --ray-color: rgba(220, 38, 38, 0.18);
+      --trophy-shadow: drop-shadow(0 8px 20px rgba(220, 38, 38, 0.36));
+    }
+
+    /* ================= B&W HIGH-CONTRAST TV MODE ================= */
     [data-theme="bw"] {
       --bg-canvas: #ffffff; --bg-solid: #ffffff; --text-main: #000000; --text-muted: #000000;
       --pill-bg: #ffffff; --pill-border: #000000; --pill-text: #000000;
@@ -49,22 +92,8 @@
       --hero-grad: linear-gradient(180deg, #000000 0%, #000000 100%); --hero-shadow: none;
       --stat-bg: #ffffff; --stat-border: #000000;
       --stat-label: #000000; --stat-value: #000000; --stat-sub: #000000;
-      --btn-bg: #000000; --btn-text: #ffffff; --ray-color: rgba(0, 0, 0, 0.05);
-    }
-    /* Crimson accents when Red Mustang wins in dark/light mode */
-    [data-winner="B"][data-theme="dark"] {
-      --bg-canvas: radial-gradient(circle at 50% 25%, #2e0d0d 0%, #11131a 52%, #07080c 100%);
-      --card-border: rgba(248, 113, 113, 0.65);
-      --hero-grad: linear-gradient(180deg, #ffffff 10%, #fecaca 48%, #ef4444 95%);
-      --badge-bg: rgba(220, 38, 38, 0.24); --badge-border: rgba(248, 113, 113, 0.65); --badge-text: #fecaca;
-      --stat-border: rgba(248, 113, 113, 0.35); --stat-label: #fca5a5; --stat-sub: #fecaca;
-    }
-    [data-winner="B"][data-theme="light"] {
-      --bg-canvas: radial-gradient(circle at 50% 20%, #fef2f2 0%, #fee2e2 45%, #f8fafc 100%);
-      --card-border: #ef4444;
-      --hero-grad: linear-gradient(180deg, #7f1d1d 5%, #b91c1c 50%, #dc2626 95%);
-      --badge-bg: #fee2e2; --badge-border: #ef4444; --badge-text: #991b1b;
-      --stat-bg: #fef2f2; --stat-border: #fca5a5; --stat-label: #991b1b; --stat-sub: #b91c1c;
+      --btn-bg: #000000; --btn-text: #ffffff; --btn-shadow: none;
+      --ray-color: rgba(0, 0, 0, 0.05); --trophy-shadow: none;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -105,7 +134,10 @@
     }
     @keyframes spinRays { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
     .card-content { position: relative; z-index: 2; width: 100%; display: flex; flex-direction: column; align-items: center; gap: clamp(0.55rem, 1.6vh, 1.2rem); }
-    .trophy-wrap { width: clamp(64px, 11vh, 108px); height: clamp(64px, 11vh, 108px); animation: trophyFloat 3.2s ease-in-out infinite; }
+    .trophy-wrap {
+      width: clamp(64px, 11vh, 108px); height: clamp(64px, 11vh, 108px);
+      filter: var(--trophy-shadow); animation: trophyFloat 3.2s ease-in-out infinite;
+    }
     @keyframes trophyFloat { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-6px) scale(1.03); } }
     .champion-badge {
       display: inline-flex; align-items: center; gap: 0.45rem; background: var(--badge-bg);
@@ -128,13 +160,14 @@
       display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
     }
     .stat-label { font-size: clamp(0.62rem, 1.15vw, 0.76rem); font-weight: 900; letter-spacing: 0.14em; text-transform: uppercase; color: var(--stat-label); line-height: 1.15; }
-    .stat-sub { font-size: clamp(0.54rem, 0.95vw, 0.68rem); font-weight: 700; color: var(--stat-sub); letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.85; line-height: 1.15; }
+    .stat-sub { font-size: clamp(0.54rem, 0.95vw, 0.68rem); font-weight: 700; color: var(--stat-sub); letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.9; line-height: 1.15; }
     .stat-value { font-family: 'Oswald', sans-serif; font-size: clamp(1.65rem, 3.8vw, 2.7rem); font-weight: 700; line-height: 1.02; color: var(--stat-value); font-variant-numeric: tabular-nums; }
 
     .celebrate-btn {
       margin-top: 0.4vh; background: var(--btn-bg); color: var(--btn-text); border: none; border-radius: 14px;
       padding: clamp(0.7rem, 1.5vh, 0.95rem) clamp(1.4rem, 3vw, 2.2rem); font-family: inherit;
-      font-size: clamp(0.8rem, 1.5vw, 1rem); font-weight: 900; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer;
+      font-size: clamp(0.8rem, 1.5vw, 1rem); font-weight: 900; letter-spacing: 0.12em; text-transform: uppercase;
+      box-shadow: var(--btn-shadow); cursor: pointer;
     }
     .celebrate-btn:active { transform: scale(0.95); }
     footer { text-align: center; font-size: clamp(0.62rem, 1.2vw, 0.75rem); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); z-index: 10; }
@@ -237,16 +270,23 @@
 
     var THEME_ORDER = ['auto', 'light', 'dark', 'bw'];
     var THEME_LABELS = { auto: '◐ Auto', light: '☀ Light', dark: '☾ Dark', bw: '◑ B&W TV' };
-    var THEME_META_COLORS = { dark: '#090b10', light: '#fffbeb', bw: '#ffffff' };
     var selectedThemeMode = 'auto';
     var systemLightQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
 
     function getResolvedTheme(m) { return m === 'auto' ? ((systemLightQuery && systemLightQuery.matches) ? 'light' : 'dark') : m; }
+    function updateMetaThemeColor(resolved) {
+      var isRed = document.documentElement.getAttribute('data-winner') === 'B';
+      var color = '#090b10';
+      if (resolved === 'bw') color = '#ffffff';
+      else if (resolved === 'light') color = isRed ? '#ffe4e6' : '#fffbeb';
+      else color = isRed ? '#0d0406' : '#090b10';
+      document.getElementById('metaThemeColor').setAttribute('content', color);
+    }
     function applyTheme(mode) {
       selectedThemeMode = THEME_ORDER.indexOf(mode) !== -1 ? mode : 'auto';
       var r = getResolvedTheme(selectedThemeMode);
       document.documentElement.setAttribute('data-theme', r);
-      document.getElementById('metaThemeColor').setAttribute('content', THEME_META_COLORS[r] || '#090b10');
+      updateMetaThemeColor(r);
       document.getElementById('themeBtn').textContent = THEME_LABELS[selectedThemeMode];
     }
     function cycleTheme() {
@@ -265,7 +305,9 @@
     })();
 
     var canvas = document.getElementById('confettiCanvas'), ctx = canvas.getContext('2d'), W = 0, H = 0;
-    var PALETTE = ['#FDE047', '#F59E0B', '#FFFBEB', '#FBBF24', '#D97706', '#FFFFFF'];
+    var GOLD_PALETTE = ['#FDE047', '#F59E0B', '#FFFBEB', '#FBBF24', '#D97706', '#FFFFFF'];
+    var RED_PALETTE  = ['#FF1E1E', '#EF4444', '#DC2626', '#FF4D4D', '#B91C1C', '#FFFFFF'];
+    var PALETTE = GOLD_PALETTE;
     var ambientPieces = [], burstPieces = [];
 
     function resizeCanvas() { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
@@ -288,6 +330,11 @@
       var count = W < 640 ? 75 : 130;
       ambientPieces = [];
       for (var i = 0; i < count; i++) ambientPieces.push(createAmbientPiece(true));
+    }
+    function recolorAmbientConfetti() {
+      for (var i = 0; i < ambientPieces.length; i++) {
+        ambientPieces[i].color = PALETTE[Math.floor(Math.random() * PALETTE.length)];
+      }
     }
     function launchBurst() {
       if (navigator.vibrate) try { navigator.vibrate([20, 30, 20]); } catch (e) {}
@@ -361,8 +408,13 @@
       var cheersA = Number(data.cheersA) || 0, cheersB = Number(data.cheersB) || 0;
 
       if (scoreB > scoreA) {
+        var switchedToRed = document.documentElement.getAttribute('data-winner') !== 'B';
         document.documentElement.setAttribute('data-winner', 'B');
-        PALETTE = ['#F87171', '#EF4444', '#FDE047', '#FCA5A5', '#DC2626', '#FFFFFF'];
+        PALETTE = RED_PALETTE;
+        if (switchedToRed) {
+          recolorAmbientConfetti();
+          updateMetaThemeColor(getResolvedTheme(selectedThemeMode));
+        }
         document.getElementById('winnerTitle').textContent = nameB.toUpperCase();
         document.getElementById('winScore').textContent = scoreB.toLocaleString();
         document.getElementById('winCheers').textContent = cheersB.toLocaleString();
@@ -370,8 +422,13 @@
         document.getElementById('runnerScore').textContent = scoreA.toLocaleString();
         document.getElementById('marginLabel').textContent = 'Won by ' + (scoreB - scoreA) + ' Pts';
       } else {
+        var switchedToGold = document.documentElement.getAttribute('data-winner') !== 'A';
         document.documentElement.setAttribute('data-winner', 'A');
-        PALETTE = ['#FDE047', '#F59E0B', '#FFFBEB', '#FBBF24', '#D97706', '#FFFFFF'];
+        PALETTE = GOLD_PALETTE;
+        if (switchedToGold) {
+          recolorAmbientConfetti();
+          updateMetaThemeColor(getResolvedTheme(selectedThemeMode));
+        }
         document.getElementById('winnerTitle').textContent = nameA.toUpperCase();
         document.getElementById('winScore').textContent = scoreA.toLocaleString();
         document.getElementById('winCheers').textContent = cheersA.toLocaleString();

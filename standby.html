@@ -4,7 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" id="metaThemeColor" content="#0b0d12" />
-  <title>2027 Annual Sport - Meet — Event Starting Soon</title>
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>2027 Annual Sports Meet — Event Starting Soon</title>
+  <script src="config.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800;900&family=Oswald:wght@700&display=swap" rel="stylesheet">
@@ -39,68 +42,97 @@
       --track-bg: #ffffff; --gold-fill: #000000;
       --red-fill: repeating-linear-gradient(-45deg, #000000, #000000 5px, #ffffff 5px, #ffffff 10px);
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
     body {
       background: var(--bg-canvas); background-color: var(--bg-solid); color: var(--text-main);
       font-family: 'Montserrat', sans-serif; height: 100vh; height: 100dvh; width: 100vw;
       overflow: hidden; display: flex; flex-direction: column; justify-content: space-between;
       padding: 2vh 4vw 2.4vh; user-select: none;
     }
-    header { display: flex; justify-content: space-between; align-items: center; }
+
+    header { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-shrink: 0; }
+    .hdr-actions { display: flex; align-items: center; gap: 0.45rem; }
+
     .pill {
       display: inline-flex; align-items: center; gap: 0.45rem; background: var(--pill-bg);
       border: 1.5px solid var(--pill-border); color: var(--pill-text); padding: 0.4rem 0.9rem;
       border-radius: 999px; font-size: 0.78rem; font-weight: 800; letter-spacing: 0.12em;
     }
     .dot { width: 8px; height: 8px; border-radius: 50%; background: #f59e0b; animation: pulse 1.6s infinite; }
-    [data-theme="bw"] .dot { background: #000; }
+    [data-theme="bw"] .dot { background: #000000; }
     @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+
     .hdr-btn {
       background: var(--pill-bg); border: 1.5px solid var(--pill-border); color: var(--pill-text);
-      padding: 0.4rem 0.8rem; border-radius: 8px; font-family: inherit; font-size: 0.76rem; font-weight: 700; cursor: pointer;
+      padding: 0.4rem 0.8rem; border-radius: 8px; font-family: inherit; font-size: 0.76rem; font-weight: 700;
+      cursor: pointer; touch-action: manipulation; white-space: nowrap;
     }
+    [data-theme="bw"] .hdr-btn:hover { background: #000000; color: #ffffff; }
+
     main {
       flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
-      text-align: center; gap: 1.6vh; max-width: 760px; width: 100%; margin: 0 auto;
+      text-align: center; gap: 1.6vh; max-width: 760px; width: 100%; margin: 0 auto; min-height: 0;
     }
     .hero-title {
-      font-size: clamp(2.6rem, 7vw, 5.5rem); font-weight: 900; letter-spacing: 0.14em; text-transform: uppercase;
-      line-height: 1; background: var(--title-grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      font-size: clamp(2.1rem, 6vw, 4.8rem); font-weight: 900; letter-spacing: 0.1em; text-transform: uppercase;
+      line-height: 1.05; background: var(--title-grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
-    .subtitle { font-size: clamp(0.85rem, 2vw, 1.2rem); font-weight: 800; letter-spacing: 0.22em; text-transform: uppercase; color: var(--text-muted); }
+    .subtitle { font-size: clamp(0.8rem, 1.9vw, 1.15rem); font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-muted); }
+
     .matchup-box {
       width: 100%; background: var(--card-bg); border: 2px solid var(--card-border); border-radius: 24px;
       padding: clamp(1.1rem, 2.5vh, 1.8rem); display: flex; flex-direction: column; gap: 1rem; margin-top: 1vh;
     }
     .teams-row { display: flex; align-items: center; justify-content: space-around; gap: 0.6rem; font-weight: 900; font-size: clamp(1rem, 2.6vw, 1.7rem); text-transform: uppercase; letter-spacing: 0.06em; }
     .vs-tag { font-size: 0.8rem; padding: 0.3rem 0.7rem; border-radius: 999px; border: 1.5px solid var(--card-border); color: var(--text-muted); }
+
     .cheer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
     .cheer-btn {
       padding: 0.85rem 1rem; border-radius: 14px; border: 2px solid transparent; font-family: inherit;
       font-weight: 900; font-size: clamp(0.78rem, 1.4vw, 1rem); letter-spacing: 0.06em; text-transform: uppercase;
-      cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 0.4rem;
+      cursor: pointer; touch-action: manipulation; display: flex; align-items: center; justify-content: space-between; gap: 0.4rem;
+      transition: transform 0.08s ease;
     }
     .cheer-btn:active { transform: scale(0.96); }
     .cheer-btn.gold { background: var(--gold-btn); color: var(--gold-text); }
     .cheer-btn.red { background: var(--red-btn); color: var(--red-text); }
-    [data-theme="bw"] .cheer-btn { border-color: #000; }
-    .count { font-family: 'Oswald', sans-serif; font-size: 1.15em; background: rgba(0,0,0,0.22); color: #fff; padding: 2px 10px; border-radius: 999px; }
-    [data-theme="bw"] .count { background: #fff; color: #000; }
+    [data-theme="bw"] .cheer-btn { border-color: #000000; }
+
+    .count { font-family: 'Oswald', sans-serif; font-size: 1.15em; background: rgba(0,0,0,0.22); color: #ffffff; padding: 2px 10px; border-radius: 999px; font-variant-numeric: tabular-nums; }
+    [data-theme="bw"] .count { background: #ffffff; color: #000000; }
+
     .track { width: 100%; height: 12px; background: var(--track-bg); border-radius: 999px; overflow: hidden; display: flex; padding: 2px; border: 1.5px solid var(--card-border); }
-    .bar-a { height: 100%; width: 50%; background: var(--gold-fill); transition: width 0.5s ease; }
-    .bar-b { height: 100%; width: 50%; background: var(--red-fill); transition: width 0.5s ease; }
-    footer { text-align: center; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); }
-    @media (max-aspect-ratio: 1/1) { .cheer-grid { grid-template-columns: 1fr; } }
+    .bar-a { height: 100%; width: 50%; background: var(--gold-fill); border-radius: 999px 0 0 999px; transition: width 0.5s ease; }
+    .bar-b { height: 100%; width: 50%; background: var(--red-fill); border-radius: 0 999px 999px 0; transition: width 0.5s ease; }
+
+    footer { text-align: center; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); flex-shrink: 0; }
+
+    @media (max-aspect-ratio: 1/1) {
+      .cheer-grid { grid-template-columns: 1fr; }
+      .fs-label { display: none; }
+    }
+
+    @media (max-height: 520px) and (orientation: landscape) {
+      body { padding: 1.2vh 3vw; }
+      .hero-title { font-size: 1.8rem; }
+      .subtitle { font-size: 0.72rem; }
+      .matchup-box { padding: 0.8rem 1.2rem; gap: 0.6rem; margin-top: 0; }
+    }
   </style>
 </head>
 <body>
   <header>
     <div class="pill"><span class="dot"></span><span>STANDBY</span></div>
-    <button class="hdr-btn" id="themeBtn" onclick="cycleTheme()">◐ Auto</button>
+    <div class="hdr-actions">
+      <button class="hdr-btn" id="themeBtn" onclick="cycleTheme()">◐ Auto</button>
+      <button class="hdr-btn" id="fsBtn" onclick="toggleFullscreen()">⛶ <span class="fs-label">Fullscreen</span></button>
+    </div>
   </header>
 
   <main>
-    <h1 class="hero-title">2027 Annual Sports - Meet</h1>
+    <h1 class="hero-title" id="eventTitle">2027 Annual Sports Meet</h1>
     <p class="subtitle">Scores Updating Soon — Warm Up The Crowd!</p>
 
     <div class="matchup-box">
@@ -126,9 +158,17 @@
   <footer id="syncText">Connected • Waiting for live scores</footer>
 
   <script>
-    var API_URL = 'https://script.google.com/macros/s/AKfycbyX9LX737mR7MltLIpqD1z-UXkeBQnTji7fIYX_RetACEdDCVs_i7wrdkabplqEE2NU/exec';
+    var CFG = window.APP_CONFIG || {};
+    var API_URL = CFG.API_URL || 'https://script.google.com/macros/s/AKfycbyX9LX737mR7MltLIpqD1z-UXkeBQnTji7fIYX_RetACEdDCVs_i7wrdkabplqEE2NU/exec';
+
+    if (CFG.DEFAULT_TITLE) {
+      document.title = CFG.DEFAULT_TITLE + ' — Event Starting Soon';
+      document.getElementById('eventTitle').textContent = CFG.DEFAULT_TITLE;
+    }
+
     var THEME_ORDER = ['auto', 'light', 'dark', 'bw'];
     var THEME_LABELS = { auto: '◐ Auto', light: '☀ Light', dark: '☾ Dark', bw: '◑ B&W TV' };
+    var THEME_META_COLORS = { dark: '#0b0d12', light: '#eef2f7', bw: '#ffffff' };
     var selectedThemeMode = 'auto';
     var systemLightQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
 
@@ -136,6 +176,7 @@
       selectedThemeMode = THEME_ORDER.indexOf(mode) !== -1 ? mode : 'auto';
       var r = selectedThemeMode === 'auto' ? ((systemLightQuery && systemLightQuery.matches) ? 'light' : 'dark') : selectedThemeMode;
       document.documentElement.setAttribute('data-theme', r);
+      document.getElementById('metaThemeColor').setAttribute('content', THEME_META_COLORS[r] || '#0b0d12');
       document.getElementById('themeBtn').textContent = THEME_LABELS[selectedThemeMode];
     }
     function cycleTheme() {
@@ -148,6 +189,9 @@
       try { u = new URLSearchParams(window.location.search).get('theme'); } catch (e) {}
       try { s = localStorage.getItem('jazba26_theme'); } catch (e) {}
       applyTheme(u || s || 'auto');
+      if (systemLightQuery && systemLightQuery.addEventListener) {
+        systemLightQuery.addEventListener('change', function() { if (selectedThemeMode === 'auto') applyTheme('auto'); });
+      }
     })();
 
     var serverA = 0, serverB = 0, pendA = 0, pendB = 0, flightA = 0, flightB = 0, timer = null;
@@ -160,12 +204,20 @@
       document.getElementById('barB').style.width = (100 - pct) + '%';
     }
     function renderData(d) {
-      if (!d || d.error) return;
+      if (!d || d.error) {
+        if (d && d.error) document.getElementById('syncText').textContent = 'Sheet error: ' + d.error;
+        return;
+      }
+      if (d.eventTitle) {
+        document.title = d.eventTitle + ' — Event Starting Soon';
+        document.getElementById('eventTitle').textContent = d.eventTitle;
+      }
       document.getElementById('nameA').textContent = d.teamA;
       document.getElementById('nameB').textContent = d.teamB;
       if (typeof d.cheersA === 'number') serverA = Math.max(serverA, d.cheersA);
       if (typeof d.cheersB === 'number') serverB = Math.max(serverB, d.cheersB);
       updateUI();
+      document.getElementById('syncText').textContent = 'Last synced: ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
     }
     function tapCheer(h) {
       if (navigator.vibrate) try { navigator.vibrate(12); } catch (e) {}
@@ -182,6 +234,7 @@
       if (pendA > 0 || pendB > 0) timer = setTimeout(flush, 1200);
     }
     function send(h, c) {
+      if (!API_URL) return;
       var id = 'sb-' + h + '-' + Date.now(), s = document.createElement('script');
       s.id = id; s.src = API_URL + '?action=cheer&house=' + h + '&count=' + c + '&callback=' + (h === 'A' ? 'ackA' : 'ackB') + '&t=' + Date.now();
       s.onload = s.onerror = function() { setTimeout(function() { var e = document.getElementById(id); if (e) e.remove(); }, 500); };
@@ -189,14 +242,35 @@
     }
     window.onStandbyData = function(d) { renderData(d); };
     function poll() {
+      if (!API_URL) return;
       var old = document.getElementById('sb-poll'); if (old) old.remove();
       var s = document.createElement('script'); s.id = 'sb-poll'; s.src = API_URL + '?callback=onStandbyData&t=' + Date.now();
+      s.onerror = function() { document.getElementById('syncText').textContent = 'Reconnecting to live sheet...'; };
       document.body.appendChild(s);
     }
     window.addEventListener('message', function(ev) {
       if (ev.data && ev.data.type === 'JAZBA_DATA') renderData(ev.data.payload);
     });
-    poll(); setInterval(poll, 3000);
+    function toggleFullscreen() {
+      var el = document.documentElement;
+      if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+        if (el.requestFullscreen) el.requestFullscreen().catch(function() {});
+        else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+      } else {
+        if (document.exitFullscreen) document.exitFullscreen().catch(function() {});
+        else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+      }
+    }
+    var rootEl = document.documentElement;
+    if (!rootEl.requestFullscreen && !rootEl.webkitRequestFullscreen) {
+      document.getElementById('fsBtn').style.display = 'none';
+    }
+    document.addEventListener('keydown', function(e) {
+      if (e.key.toLowerCase() === 'f') toggleFullscreen();
+      if (e.key.toLowerCase() === 't') cycleTheme();
+    });
+    poll();
+    setInterval(poll, 3000);
   </script>
 </body>
 </html>

@@ -6,7 +6,8 @@
   <meta name="theme-color" content="#0b0d12" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>2027 Annual Sports Meet — Live Event Hub</title>
+  <title>2027 Annual Sports Meet</title>
+  <script src="config.js"></script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
@@ -25,9 +26,7 @@
       opacity: 0;
       transition: opacity 0.35s ease;
     }
-    #stageFrame.ready {
-      opacity: 1;
-    }
+    #stageFrame.ready { opacity: 1; }
     #bootLoader {
       position: fixed;
       inset: 0;
@@ -35,7 +34,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 14px;
+      gap: 12px;
       color: #e2e8f0;
       letter-spacing: 0.18em;
       font-weight: 800;
@@ -43,11 +42,16 @@
       text-transform: uppercase;
       background: #0b0d12;
       z-index: 10;
+      text-align: center;
+      padding: 0 20px;
       transition: opacity 0.3s ease;
     }
-    #bootLoader.hidden {
-      opacity: 0;
-      pointer-events: none;
+    #bootLoader.hidden { opacity: 0; pointer-events: none; }
+    #bootStatus {
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      color: #94a3b8;
+      font-weight: 600;
     }
     .spinner {
       width: 34px;
@@ -63,13 +67,19 @@
 <body>
   <div id="bootLoader">
     <div class="spinner"></div>
-    <div>2027 Annual Sports - Meet</div>
+    <div id="bootTitle">2027 Annual Sports Meet</div>
+    <div id="bootStatus">Connecting to live sheet...</div>
   </div>
 
   <iframe id="stageFrame" allowfullscreen allow="fullscreen; vibration"></iframe>
 
   <script>
-    var API_URL = 'https://script.google.com/macros/s/AKfycbyX9LX737mR7MltLIpqD1z-UXkeBQnTji7fIYX_RetACEdDCVs_i7wrdkabplqEE2NU/exec';
+    var CFG = window.APP_CONFIG || {};
+    var API_URL = CFG.API_URL || 'https://script.google.com/macros/s/AKfycbyX9LX737mR7MltLIpqD1z-UXkeBQnTji7fIYX_RetACEdDCVs_i7wrdkabplqEE2NU/exec';
+    var DEFAULT_TITLE = CFG.DEFAULT_TITLE || '2027 Annual Sports Meet';
+
+    document.title = DEFAULT_TITLE;
+    document.getElementById('bootTitle').textContent = DEFAULT_TITLE;
 
     var STAGE_FILES = {
       STANDBY: 'standby.html',
@@ -87,18 +97,15 @@
       try {
         var params = new URLSearchParams(window.location.search);
         var s = params.get('stage');
-        if (s && STAGE_FILES[s.toUpperCase()]) {
-          forcedStage = s.toUpperCase();
-        }
+        if (s && STAGE_FILES[s.toUpperCase()]) forcedStage = s.toUpperCase();
         var t = params.get('theme');
-        if (t) {
-          forwardedTheme = t;
-        }
+        if (t) forwardedTheme = t;
       } catch (e) {}
     })();
 
     var frame = document.getElementById('stageFrame');
     var loader = document.getElementById('bootLoader');
+    var statusEl = document.getElementById('bootStatus');
 
     frame.addEventListener('load', function() {
       frame.classList.add('ready');
@@ -124,11 +131,12 @@
       activeStage = normalized;
       var targetFile = STAGE_FILES[normalized];
       var query = forwardedTheme ? ('?theme=' + encodeURIComponent(forwardedTheme)) : '';
+      statusEl.textContent = 'Opening ' + targetFile + '...';
 
       frame.classList.remove('ready');
       setTimeout(function() {
         frame.src = targetFile + query;
-      }, 150);
+      }, 120);
     }
 
     window.handleMasterData = function(data) {
@@ -137,6 +145,10 @@
         return;
       }
       latestPayload = data;
+      if (data.eventTitle) {
+        document.title = data.eventTitle;
+        document.getElementById('bootTitle').textContent = data.eventTitle;
+      }
       var nextStage = forcedStage || (data.stage ? String(data.stage).toUpperCase() : 'LIVE');
       switchStage(nextStage);
     };
@@ -153,171 +165,12 @@
       document.body.appendChild(s);
     }
 
-    if (forcedStage) {
-      switchStage(forcedStage);
-    }
-    pollMaster();
-    setInterval(pollMaster, 3000);
-  </script>
-</body>
-</html><!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0b0d12" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>2027 Annual Sports - Meet — Live Event Hub</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body {
-      width: 100%;
-      height: 100vh;
-      height: 100dvh;
-      overflow: hidden;
-      background: #0b0d12;
-      font-family: system-ui, -apple-system, sans-serif;
-    }
-    #stageFrame {
-      width: 100%;
-      height: 100%;
-      border: 0;
-      display: block;
-      opacity: 0;
-      transition: opacity 0.35s ease;
-    }
-    #stageFrame.ready {
-      opacity: 1;
-    }
-    #bootLoader {
-      position: fixed;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-      color: #e2e8f0;
-      letter-spacing: 0.18em;
-      font-weight: 800;
-      font-size: 0.9rem;
-      text-transform: uppercase;
-      background: #0b0d12;
-      z-index: 10;
-      transition: opacity 0.3s ease;
-    }
-    #bootLoader.hidden {
-      opacity: 0;
-      pointer-events: none;
-    }
-    .spinner {
-      width: 34px;
-      height: 34px;
-      border: 3px solid rgba(255, 255, 255, 0.15);
-      border-top-color: #f5b800;
-      border-radius: 50%;
-      animation: spin 0.8s linear infinite;
-    }
-    @keyframes spin { to { transform: rotate(360deg); } }
-  </style>
-</head>
-<body>
-  <div id="bootLoader">
-    <div class="spinner"></div>
-    <div>2027 Annual Sports - Meet</div>
-  </div>
+    // Fallback: transition within 3.5 seconds even on slow connections
+    setTimeout(function() {
+      if (!activeStage) switchStage(forcedStage || 'LIVE');
+    }, 3500);
 
-  <iframe id="stageFrame" allowfullscreen allow="fullscreen; vibration"></iframe>
-
-  <script>
-    var API_URL = 'https://script.google.com/macros/s/AKfycbyX9LX737mR7MltLIpqD1z-UXkeBQnTji7fIYX_RetACEdDCVs_i7wrdkabplqEE2NU/exec';
-
-    var STAGE_FILES = {
-      STANDBY: 'standby.html',
-      LIVE: 'live.html',
-      MYSTERY: 'mystery.html',
-      CHAMPION: 'champion.html'
-    };
-
-    var activeStage = null;
-    var latestPayload = null;
-    var forcedStage = null;
-    var forwardedTheme = null;
-
-    (function readParams() {
-      try {
-        var params = new URLSearchParams(window.location.search);
-        var s = params.get('stage');
-        if (s && STAGE_FILES[s.toUpperCase()]) {
-          forcedStage = s.toUpperCase();
-        }
-        var t = params.get('theme');
-        if (t) {
-          forwardedTheme = t;
-        }
-      } catch (e) {}
-    })();
-
-    var frame = document.getElementById('stageFrame');
-    var loader = document.getElementById('bootLoader');
-
-    frame.addEventListener('load', function() {
-      frame.classList.add('ready');
-      loader.classList.add('hidden');
-      if (latestPayload && frame.contentWindow) {
-        try {
-          frame.contentWindow.postMessage({ type: 'JAZBA_DATA', payload: latestPayload }, '*');
-        } catch (e) {}
-      }
-    });
-
-    function switchStage(stageKey) {
-      var normalized = STAGE_FILES[stageKey] ? stageKey : 'LIVE';
-      if (normalized === activeStage) {
-        if (latestPayload && frame.contentWindow) {
-          try {
-            frame.contentWindow.postMessage({ type: 'JAZBA_DATA', payload: latestPayload }, '*');
-          } catch (e) {}
-        }
-        return;
-      }
-
-      activeStage = normalized;
-      var targetFile = STAGE_FILES[normalized];
-      var query = forwardedTheme ? ('?theme=' + encodeURIComponent(forwardedTheme)) : '';
-
-      frame.classList.remove('ready');
-      setTimeout(function() {
-        frame.src = targetFile + query;
-      }, 150);
-    }
-
-    window.handleMasterData = function(data) {
-      if (!data || data.error) {
-        if (!activeStage) switchStage(forcedStage || 'LIVE');
-        return;
-      }
-      latestPayload = data;
-      var nextStage = forcedStage || (data.stage ? String(data.stage).toUpperCase() : 'LIVE');
-      switchStage(nextStage);
-    };
-
-    function pollMaster() {
-      var old = document.getElementById('master-poll');
-      if (old) old.remove();
-      var s = document.createElement('script');
-      s.id = 'master-poll';
-      s.src = API_URL + '?callback=handleMasterData&t=' + Date.now();
-      s.onerror = function() {
-        if (!activeStage) switchStage(forcedStage || 'LIVE');
-      };
-      document.body.appendChild(s);
-    }
-
-    if (forcedStage) {
-      switchStage(forcedStage);
-    }
+    if (forcedStage) switchStage(forcedStage);
     pollMaster();
     setInterval(pollMaster, 3000);
   </script>

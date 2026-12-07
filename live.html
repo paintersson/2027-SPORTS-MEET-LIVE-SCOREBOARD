@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" id="metaThemeColor" content="#0b0d12" />
+  <title>2027 Sports Meet — Live Scoreboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800;900&family=Oswald:wght@700&display=swap" rel="stylesheet">
+  <style>
+    :root, [data-theme="dark"] {
+      --bg-canvas: radial-gradient(circle at 50% 0%, #1b2232 0%, #0b0d12 75%);
+      --bg-solid: #0b0d12; --text-main: #ffffff; --text-muted: #8b95a5;
+      --title-gradient: linear-gradient(180deg, #ffffff 20%, #a5b4fc 100%);
+      --pill-bg: rgba(255, 255, 255, 0.07); --pill-border: rgba(255, 255, 255, 0.15);
+      --pill-text: #e2e8f0; --pill-hover: rgba(255, 255, 255, 0.16); --live-dot: #22c55e;
+      --card-bg: linear-gradient(165deg, rgba(255,255,255,0.055) 0%, rgba(255,255,255,0.015) 100%);
+      --card-border-width: 2px;
+      --gold-border: rgba(245, 184, 0, 0.45);
+      --gold-shadow: 0 20px 60px rgba(0, 0, 0, 0.55), inset 0 0 60px rgba(245, 184, 0, 0.06);
+      --gold-flash: 0 0 75px rgba(245, 184, 0, 0.42), inset 0 0 75px rgba(245, 184, 0, 0.42);
+      --gold-bar-top: linear-gradient(90deg, #b45309, #f5b800, #ffe066, #f5b800, #b45309);
+      --gold-name: #ffe066; --gold-name-shadow: 0 4px 24px rgba(245, 184, 0, 0.35);
+      --gold-score-grad: linear-gradient(180deg, #fffbeb 15%, #f5b800 95%);
+      --gold-score-shadow: drop-shadow(0 10px 25px rgba(245, 184, 0, 0.25));
+      --gold-lead-bg: rgba(245, 184, 0, 0.18); --gold-lead-text: #ffe066; --gold-lead-border: rgba(245, 184, 0, 0.45);
+      --gold-btn-bg: linear-gradient(135deg, #f59e0b 0%, #fbbf24 50%, #d97706 100%);
+      --gold-btn-text: #1c1300; --gold-btn-shadow: 0 6px 20px rgba(245, 184, 0, 0.35);
+      --gold-count-bg: rgba(0, 0, 0, 0.28); --gold-count-text: #ffffff;
+      --gold-track-fill: linear-gradient(90deg, #d97706, #ffe066); --gold-particle: #ffe066;
+      --red-border: rgba(229, 57, 53, 0.45);
+      --red-shadow: 0 20px 60px rgba(0, 0, 0, 0.55), inset 0 0 60px rgba(229, 57, 53, 0.06);
+      --red-flash: 0 0 75px rgba(229, 57, 53, 0.42), inset 0 0 75px rgba(229, 57, 53, 0.42);
+      --red-bar-top: linear-gradient(90deg, #7f1d1d, #e53935, #ff6b6b, #e53935, #7f1d1d);
+      --red-name: #ff6b6b; --red-name-shadow: 0 4px 24px rgba(229, 57, 53, 0.35);
+      --red-score-grad: linear-gradient(180deg, #fff1f2 15%, #e53935 95%);
+      --red-score-shadow: drop-shadow(0 10px 25px rgba(229, 57, 53, 0.25));
+      --red-lead-bg: rgba(229, 57, 53, 0.18); --red-lead-text: #ff6b6b; --red-lead-border: rgba(229, 57, 53, 0.45);
+      --red-btn-bg: linear-gradient(135deg, #dc2626 0%, #f87171 50%, #b91c1c 100%);
+      --red-btn-text: #ffffff; --red-btn-shadow: 0 6px 20px rgba(229, 57, 53, 0.35);
+      --red-count-bg: rgba(0, 0, 0, 0.28); --red-count-text: #ffffff;
+      --red-track-fill: linear-gradient(90deg, #ff6b6b, #b91c1c); --red-particle: #ff6b6b;
+      --status-neutral-bg: rgba(255, 255, 255, 0.06); --status-neutral-text: #cbd5e1; --status-neutral-border: transparent;
+      --vs-bg: #161b26; --vs-mobile-bg: #0f131c; --vs-border: rgba(255, 255, 255, 0.16); --vs-text: #94a3b8;
+      --track-bg: #1e2430; --track-border: rgba(255, 255, 255, 0.1);
+      --combo-bg: #22c55e; --combo-text: #052e16;
+    }
+    [data-theme="light"] {
+      --bg-canvas: radial-gradient(circle at 50% 0%, #ffffff 0%, #eef2f7 80%);
+      --bg-solid: #eef2f7; --text-main: #0f172a; --text-muted: #475569;
+      --title-gradient: linear-gradient(180deg, #0f172a 20%, #334155 100%);
+      --pill-bg: #ffffff; --pill-border: #cbd5e1; --pill-text: #1e293b; --pill-hover: #f1f5f9; --live-dot: #16a34a;
+      --card-bg: #ffffff; --card-border-width: 2px;
+      --gold-border: rgba(217, 119, 6, 0.45);
+      --gold-shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
+      --gold-flash: 0 0 0 4px rgba(245, 158, 11, 0.45);
+      --gold-bar-top: linear-gradient(90deg, #b45309, #f59e0b, #fbbf24, #f59e0b, #b45309);
+      --gold-name: #b45309; --gold-name-shadow: none;
+      --gold-score-grad: linear-gradient(180deg, #92400e 10%, #d97706 95%);
+      --gold-score-shadow: drop-shadow(0 6px 14px rgba(217, 119, 6, 0.18));
+      --gold-lead-bg: #fef3c7; --gold-lead-text: #92400e; --gold-lead-border: #f59e0b;
+      --gold-btn-bg: linear-gradient(135deg, #f59e0b 0%, #fbbf24 55%, #d97706 100%);
+      --gold-btn-text: #1c1300; --gold-btn-shadow: 0 6px 18px rgba(217, 119, 6, 0.3);
+      --gold-count-bg: rgba(15, 23, 42, 0.16); --gold-count-text: #0f172a;
+      --gold-track-fill: linear-gradient(90deg, #d97706, #f59e0b); --gold-particle: #b45309;
+      --red-border: rgba(220, 38, 38, 0.4);
+      --red-shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
+      --red-flash: 0 0 0 4px rgba(220, 38, 38, 0.4);
+      --red-bar-top: linear-gradient(90deg, #991b1b, #dc2626, #f87171, #dc2626, #991b1b);
+      --red-name: #b91c1c; --red-name-shadow: none;
+      --red-score-grad: linear-gradient(180deg, #7f1d1d 10%, #dc2626 95%);
+      --red-score-shadow: drop-shadow(0 6px 14px rgba(220, 38, 38, 0.18));
+      --red-lead-bg: #fee2e2; --red-lead-text: #991b1b; --red-lead-border: #ef4444;
+      --red-btn-bg: linear-gradient(135deg, #dc2626 0%, #ef4444 55%, #b91c1c 100%);
+      --red-btn-text: #ffffff; --red-btn-shadow: 0 6px 18px rgba(220, 38, 38, 0.3);
+      --red-count-bg: rgba(0, 0, 0, 0.24); --red-count-text: #ffffff;
+      --red-track-fill: linear-gradient(90deg, #ef4444, #b91c1c); --red-particle: #b91c1c;
+      --status-neutral-bg: #f1f5f9; --status-neutral-text: #334155; --status-neutral-border: #cbd5e1;
+      --vs-bg: #ffffff; --vs-mobile-bg: #ffffff; --vs-border: #cbd5e1; --vs-text: #334155;
+      --track-bg: #cbd5e1; --track-border: #94a3b8;
+      --combo-bg: #16a34a; --combo-text: #ffffff;
+    }
+    [data-theme="bw"] {
+      --bg-canvas: #ffffff; --bg-solid: #ffffff; --text-main: #000000; --text-muted: #000000;
+      --title-gradient: linear-gradient(180deg, #000000 0%, #000000 100%);
+      --pill-bg: #ffffff; --pill-border: #000000; --pill-text: #000000; --pill-hover: #000000; --live-dot: #000000;
+      --card-bg: #ffffff; --card-border-width: 3px;
+      --gold-border: #000000; --gold-shadow: none; --gold-flash: 0 0 0 5px #000000; --gold-bar-top: #000000;
+      --gold-name: #000000; --gold-name-shadow: none;
+      --gold-score-grad: linear-gradient(180deg, #000000 0%, #000000 100%); --gold-score-shadow: none;
+      --gold-lead-bg: #000000; --gold-lead-text: #ffffff; --gold-lead-border: #000000;
+      --gold-btn-bg: #000000; --gold-btn-text: #ffffff; --gold-btn-shadow: none;
+      --gold-count-bg: #ffffff; --gold-count-text: #000000;
+      --gold-track-fill: #000000; --gold-particle: #000000;
+      --red-border: #000000; --red-shadow: none; --red-flash: 0 0 0 5px #000000; --red-bar-top: #000000;
+      --red-name: #000000; --red-name-shadow: none;
+      --red-score-grad: linear-gradient(180deg, #000000 0%, #000000 100%); --red-score-shadow: none;
+      --red-lead-bg: #000000; --red-lead-text: #ffffff; --red-lead-border: #000000;
+      --red-btn-bg: #000000; --red-btn-text: #ffffff; --red-btn-shadow: none;
+      --red-count-bg: #ffffff; --red-count-text: #000000;
+      --red-track-fill: repeating-linear-gradient(-45deg, #000000, #000000 5px, #ffffff 5px, #ffffff 10px);
+      --red-particle: #000000;
+      --status-neutral-bg: #ffffff; --status-neutral-text: #000000; --status-neutral-border: #000000;
+      --vs-bg: #000000; --vs-mobile-bg: #000000; --vs-border: #000000; --vs-text: #ffffff;
+      --track-bg: #ffffff; --track-border: #000000;
+      --combo-bg: #000000; --combo-text: #ffffff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      background: var(--bg-canvas); background-color: var(--bg-solid); color: var(--text-main);
+      font-family: 'Montserrat', sans-serif; height: 100vh; height: 100dvh; width: 100vw;
+      overflow: hidden; display: flex; flex-direction: column; justify-content: space-between;
+      padding: 1.8vh 3vw 2vh; user-select: none;
+    }
+    header { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 0.5rem; flex-shrink: 0; }
+    .header-left { display: flex; justify-content: flex-start; }
+    .header-right { display: flex; justify-content: flex-end; align-items: center; gap: 0.45rem; }
+    .live-badge {
+      display: inline-flex; align-items: center; gap: 0.45rem; background: var(--pill-bg);
+      border: 1.5px solid var(--pill-border); padding: 0.38rem 0.85rem; border-radius: 999px;
+      font-size: clamp(0.7rem, 1.8vw, 0.85rem); font-weight: 800; letter-spacing: 0.12em; color: var(--pill-text);
+    }
+    .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--live-dot); animation: pulseDot 1.6s infinite ease-in-out; }
+    @keyframes pulseDot { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.35); opacity: 0.55; } }
+    .event-title { text-align: center; }
+    .event-title h1 {
+      font-size: clamp(1.3rem, 3vw, 2.6rem); font-weight: 900; letter-spacing: 0.14em; text-transform: uppercase;
+      line-height: 1.05; background: var(--title-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .event-title p { font-size: clamp(0.58rem, 1.3vw, 0.78rem); letter-spacing: 0.2em; color: var(--text-muted); text-transform: uppercase; margin-top: 2px; font-weight: 700; }
+    .hdr-btn {
+      background: var(--pill-bg); border: 1.5px solid var(--pill-border); color: var(--pill-text);
+      padding: 0.42rem 0.8rem; border-radius: 8px; font-family: inherit; font-size: 0.76rem; font-weight: 700;
+      cursor: pointer; touch-action: manipulation; white-space: nowrap;
+    }
+    [data-theme="bw"] .hdr-btn:hover { background: #000; color: #fff; }
+    .arena { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 2.2vw; flex: 1; min-height: 0; margin: 1.2vh 0; }
+    .team-card {
+      position: relative; height: 100%; max-height: 67vh; background: var(--card-bg); border-radius: 26px;
+      display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+      padding: 2.4vh 2vw 2.2vh; overflow: hidden; transition: transform 0.2s ease, box-shadow 0.25s ease;
+    }
+    .team-card.gold { border: var(--card-border-width) solid var(--gold-border); box-shadow: var(--gold-shadow); }
+    .team-card.red { border: var(--card-border-width) solid var(--red-border); box-shadow: var(--red-shadow); }
+    .team-card.gold.flash { box-shadow: var(--gold-flash); transform: scale(1.012); }
+    .team-card.red.flash { box-shadow: var(--red-flash); transform: scale(1.012); }
+    .top-bar { position: absolute; top: 0; left: 0; right: 0; height: 8px; }
+    .gold .top-bar { background: var(--gold-bar-top); }
+    .red .top-bar { background: var(--red-bar-top); }
+    .team-name { font-size: clamp(1.15rem, 2.5vw, 2.5rem); font-weight: 900; text-transform: uppercase; letter-spacing: 0.08em; text-align: center; }
+    .gold .team-name { color: var(--gold-name); text-shadow: var(--gold-name-shadow); }
+    .red .team-name { color: var(--red-name); text-shadow: var(--red-name-shadow); }
+    .score-block { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.8vh; }
+    .score-value { font-family: 'Oswald', sans-serif; font-size: clamp(5.8rem, 18vw, 16.5rem); font-weight: 700; line-height: 0.92; font-variant-numeric: tabular-nums; }
+    .gold .score-value { background: var(--gold-score-grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; filter: var(--gold-score-shadow); }
+    .red .score-value { background: var(--red-score-grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; filter: var(--red-score-shadow); }
+    .team-status {
+      font-size: clamp(0.68rem, 1.1vw, 0.95rem); font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase;
+      padding: 0.35rem 1rem; border-radius: 999px; background: var(--status-neutral-bg); color: var(--status-neutral-text);
+      border: 1.5px solid var(--status-neutral-border); text-align: center;
+    }
+    .gold .team-status.leading { background: var(--gold-lead-bg); color: var(--gold-lead-text); border-color: var(--gold-lead-border); }
+    .red .team-status.leading { background: var(--red-lead-bg); color: var(--red-lead-text); border-color: var(--red-lead-border); }
+    .cheer-zone { width: 100%; max-width: 340px; display: flex; flex-direction: column; align-items: center; gap: 0.4rem; position: relative; z-index: 4; }
+    .cheer-btn {
+      width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 0.6rem;
+      padding: 0.65rem 1rem; border-radius: 14px; border: 2px solid transparent; font-family: inherit;
+      font-weight: 900; font-size: clamp(0.8rem, 1.3vw, 1.05rem); letter-spacing: 0.08em; text-transform: uppercase;
+      cursor: pointer; touch-action: manipulation; transition: transform 0.08s ease;
+    }
+    .cheer-btn:active { transform: scale(0.95); }
+    .gold .cheer-btn { background: var(--gold-btn-bg); color: var(--gold-btn-text); box-shadow: var(--gold-btn-shadow); }
+    .red .cheer-btn { background: var(--red-btn-bg); color: var(--red-btn-text); box-shadow: var(--red-btn-shadow); }
+    [data-theme="bw"] .cheer-btn { border-color: #000000; }
+    .cheer-label { display: flex; align-items: center; gap: 0.45rem; }
+    .cheer-count-pill { padding: 0.25rem 0.65rem; border-radius: 999px; font-family: 'Oswald', sans-serif; font-size: clamp(0.85rem, 1.4vw, 1.15rem); font-variant-numeric: tabular-nums; }
+    .gold .cheer-count-pill { background: var(--gold-count-bg); color: var(--gold-count-text); }
+    .red .cheer-count-pill { background: var(--red-count-bg); color: var(--red-count-text); }
+    .combo-tag {
+      position: absolute; top: -24px; right: 10px; background: var(--combo-bg); color: var(--combo-text);
+      border: 1.5px solid var(--combo-text); font-weight: 900; font-size: 0.72rem; padding: 2px 8px;
+      border-radius: 999px; opacity: 0; transform: translateY(6px); transition: opacity 0.18s ease, transform 0.18s ease; pointer-events: none;
+    }
+    .combo-tag.active { opacity: 1; transform: translateY(0); }
+    .float-particle { position: absolute; font-weight: 900; font-size: 1.25rem; pointer-events: none; z-index: 10; animation: floatUp 0.85s ease forwards; }
+    @keyframes floatUp { 0% { opacity: 1; transform: translateY(0) scale(0.75); } 100% { opacity: 0; transform: translateY(-95px) scale(1.25); } }
+    .vs-badge {
+      width: 54px; height: 54px; border-radius: 50%; background: var(--vs-bg); border: 2.5px solid var(--vs-border);
+      display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 0.95rem; color: var(--vs-text); z-index: 5;
+    }
+    footer { display: flex; flex-direction: column; gap: 0.45rem; flex-shrink: 0; }
+    .bars-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5vw; }
+    .bar-group { display: flex; flex-direction: column; gap: 4px; }
+    .bar-header { display: flex; justify-content: space-between; font-size: clamp(0.62rem, 1.1vw, 0.74rem); font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); }
+    .momentum-track { width: 100%; height: 12px; background: var(--track-bg); border-radius: 999px; overflow: hidden; display: flex; padding: 2px; border: 1.5px solid var(--track-border); }
+    .bar-gold { height: 100%; width: 50%; background: var(--gold-track-fill); border-radius: 999px 0 0 999px; transition: width 0.55s ease; }
+    .bar-red { height: 100%; width: 50%; background: var(--red-track-fill); border-radius: 0 999px 999px 0; transition: width 0.55s ease; }
+    .footer-meta { display: flex; justify-content: space-between; align-items: center; font-size: clamp(0.65rem, 1.3vw, 0.76rem); font-weight: 600; color: var(--text-muted); letter-spacing: 0.06em; }
+    @media (max-aspect-ratio: 1/1) {
+      body { padding: 1.4vh 4vw 1.6vh; }
+      .fs-label, .desktop-hint { display: none; }
+      .arena { display: flex; flex-direction: column; justify-content: center; gap: 0; margin: 1vh 0; }
+      .team-card { width: 100%; flex: 1; max-height: none; border-radius: 4vw; padding: 1.4vh 4vw 1.6vh; }
+      .score-value { font-size: clamp(4.5rem, 13.5vh, 14rem); }
+      .cheer-zone { max-width: 100%; }
+      .vs-badge { width: clamp(38px, 9.5vw, 68px); height: clamp(38px, 9.5vw, 68px); margin: -1.8vh auto; background: var(--vs-mobile-bg); }
+      .bars-grid { grid-template-columns: 1fr; gap: 0.6vh; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-left"><div class="live-badge"><span class="live-dot"></span><span>LIVE</span></div></div>
+    <div class="event-title"><h1>Jazba '26</h1><p>House Championship</p></div>
+    <div class="header-right">
+      <button class="hdr-btn" id="themeBtn" onclick="cycleTheme()">◐ Auto</button>
+      <button class="hdr-btn" id="fsBtn" onclick="toggleFullscreen()">⛶ <span class="fs-label">Fullscreen</span></button>
+    </div>
+  </header>
+
+  <main class="arena">
+    <section class="team-card gold" id="cardA">
+      <div class="top-bar"></div>
+      <div class="team-name" id="nameA">Golden Stallion</div>
+      <div class="score-block">
+        <div class="score-value" id="scoreA">0</div>
+        <div class="team-status" id="statusA">SYNCING...</div>
+      </div>
+      <div class="cheer-zone">
+        <span class="combo-tag" id="comboA">2X COMBO!</span>
+        <button class="cheer-btn" onclick="tapCheer('A')">
+          <span class="cheer-label"><span class="cheer-icon">🔥</span> CHEER STALLION</span>
+          <span class="cheer-count-pill" id="cheersA">0</span>
+        </button>
+      </div>
+    </section>
+
+    <div class="vs-badge">VS</div>
+
+    <section class="team-card red" id="cardB">
+      <div class="top-bar"></div>
+      <div class="team-name" id="nameB">Red Mustang</div>
+      <div class="score-block">
+        <div class="score-value" id="scoreB">0</div>
+        <div class="team-status" id="statusB">SYNCING...</div>
+      </div>
+      <div class="cheer-zone">
+        <span class="combo-tag" id="comboB">2X COMBO!</span>
+        <button class="cheer-btn" onclick="tapCheer('B')">
+          <span class="cheer-label"><span class="cheer-icon">🔥</span> CHEER MUSTANG</span>
+          <span class="cheer-count-pill" id="cheersB">0</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="bars-grid">
+      <div class="bar-group">
+        <div class="bar-header"><span>Official Points</span><span id="pointsPctLabel">50% — 50%</span></div>
+        <div class="momentum-track"><div class="bar-gold" id="barGold"></div><div class="bar-red" id="barRed"></div></div>
+      </div>
+      <div class="bar-group">
+        <div class="bar-header"><span>Crowd Cheer Battle</span><span id="cheersPctLabel">50% — 50%</span></div>
+        <div class="momentum-track"><div class="bar-gold" id="cheerBarGold"></div><div class="bar-red" id="cheerBarRed"></div></div>
+      </div>
+    </div>
+    <div class="footer-meta">
+      <span id="syncText">Connecting to live sheet...</span>
+      <span class="desktop-hint">Shortcuts: [T] Theme • [F] Fullscreen</span>
+    </div>
+  </footer>
+
+  <script>
+    var API_URL = 'https://script.google.com/macros/s/AKfycbzffZFzQaA89s5pbrtFKxHdnZWgHpS_ovj2HUp8yW3hbFrJErQy3-nLk3f-RVK3kLUE/exec';
+    var THEME_ORDER = ['auto', 'light', 'dark', 'bw'];
+    var THEME_LABELS = { auto: '◐ Auto', light: '☀ Light', dark: '☾ Dark', bw: '◑ B&W TV' };
+    var THEME_META_COLORS = { dark: '#0b0d12', light: '#eef2f7', bw: '#ffffff' };
+    var selectedThemeMode = 'auto';
+    var systemLightQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
+
+    function getResolvedTheme(mode) {
+      return mode === 'auto' ? ((systemLightQuery && systemLightQuery.matches) ? 'light' : 'dark') : mode;
+    }
+    function applyTheme(mode) {
+      selectedThemeMode = THEME_ORDER.indexOf(mode) !== -1 ? mode : 'auto';
+      var resolved = getResolvedTheme(selectedThemeMode);
+      document.documentElement.setAttribute('data-theme', resolved);
+      document.getElementById('metaThemeColor').setAttribute('content', THEME_META_COLORS[resolved] || '#0b0d12');
+      document.getElementById('themeBtn').textContent = THEME_LABELS[selectedThemeMode];
+      var icons = document.querySelectorAll('.cheer-icon');
+      for (var i = 0; i < icons.length; i++) icons[i].textContent = (resolved === 'bw') ? '⚡' : '🔥';
+    }
+    function cycleTheme() {
+      var next = THEME_ORDER[(THEME_ORDER.indexOf(selectedThemeMode) + 1) % THEME_ORDER.length];
+      try { localStorage.setItem('jazba26_theme', next); } catch (e) {}
+      applyTheme(next);
+    }
+    (function initTheme() {
+      var urlMode = null, savedMode = null;
+      try { urlMode = new URLSearchParams(window.location.search).get('theme'); } catch (e) {}
+      try { savedMode = localStorage.getItem('jazba26_theme'); } catch (e) {}
+      applyTheme(urlMode || savedMode || 'auto');
+      if (systemLightQuery && systemLightQuery.addEventListener) {
+        systemLightQuery.addEventListener('change', function() { if (selectedThemeMode === 'auto') applyTheme('auto'); });
+      }
+    })();
+
+    var currentA = null, currentB = null, serverCheersA = 0, serverCheersB = 0;
+    var pendingA = 0, pendingB = 0, inFlightA = 0, inFlightB = 0, flushTimer = null;
+    var comboCountA = 0, comboCountB = 0, comboTimerA = null, comboTimerB = null;
+
+    function formatNum(n) { return Number(n || 0).toLocaleString(); }
+    function animateNumber(el, start, end) {
+      if (start === end) { el.textContent = end; return; }
+      var t0 = performance.now();
+      function step(now) {
+        var p = Math.min((now - t0) / 650, 1);
+        el.textContent = Math.round(start + (end - start) * (1 - Math.pow(1 - p, 3)));
+        if (p < 1) requestAnimationFrame(step); else el.textContent = end;
+      }
+      requestAnimationFrame(step);
+    }
+    function flashCard(id) {
+      var c = document.getElementById(id);
+      c.classList.remove('flash'); void c.offsetWidth; c.classList.add('flash');
+      setTimeout(function() { c.classList.remove('flash'); }, 550);
+    }
+    function spawnParticle(cardId, house) {
+      var card = document.getElementById(cardId);
+      var icons = getResolvedTheme(selectedThemeMode) === 'bw' ? ['+1', '⚡', '★'] : (house === 'A' ? ['🔥', '⚡', '🏆', '+1'] : ['🔥', '💥', '❤️', '+1']);
+      var el = document.createElement('div');
+      el.className = 'float-particle';
+      el.textContent = icons[Math.floor(Math.random() * icons.length)];
+      el.style.color = 'var(--' + (house === 'A' ? 'gold' : 'red') + '-particle)';
+      el.style.left = (20 + Math.random() * 60) + '%'; el.style.bottom = '18%';
+      card.appendChild(el);
+      setTimeout(function() { el.remove(); }, 860);
+    }
+    function updateCheerUI() {
+      var a = serverCheersA + pendingA + inFlightA, b = serverCheersB + pendingB + inFlightB;
+      document.getElementById('cheersA').textContent = formatNum(a);
+      document.getElementById('cheersB').textContent = formatNum(b);
+      var tot = a + b, pctA = tot === 0 ? 50 : Math.round((a / tot) * 100);
+      document.getElementById('cheerBarGold').style.width = pctA + '%';
+      document.getElementById('cheerBarRed').style.width = (100 - pctA) + '%';
+      document.getElementById('cheersPctLabel').textContent = pctA + '% — ' + (100 - pctA) + '%';
+    }
+    function renderScores(data) {
+      if (!data || data.error) return;
+      document.getElementById('nameA').textContent = data.teamA;
+      document.getElementById('nameB').textContent = data.teamB;
+      var elA = document.getElementById('scoreA'), elB = document.getElementById('scoreB');
+      if (currentA === null) { elA.textContent = data.scoreA; elB.textContent = data.scoreB; }
+      else {
+        if (data.scoreA !== currentA) { animateNumber(elA, currentA, data.scoreA); flashCard('cardA'); }
+        if (data.scoreB !== currentB) { animateNumber(elB, currentB, data.scoreB); flashCard('cardB'); }
+      }
+      currentA = data.scoreA; currentB = data.scoreB;
+      if (typeof data.cheersA === 'number') serverCheersA = Math.max(serverCheersA, data.cheersA);
+      if (typeof data.cheersB === 'number') serverCheersB = Math.max(serverCheersB, data.cheersB);
+      updateCheerUI();
+
+      var sA = document.getElementById('statusA'), sB = document.getElementById('statusB'), diff = Math.abs(data.scoreA - data.scoreB);
+      sA.classList.remove('leading'); sB.classList.remove('leading');
+      if (data.scoreA > data.scoreB) { sA.textContent = 'LEADING BY ' + diff + ' PTS'; sA.classList.add('leading'); sB.textContent = 'TRAILING BY ' + diff + ' PTS'; }
+      else if (data.scoreB > data.scoreA) { sB.textContent = 'LEADING BY ' + diff + ' PTS'; sB.classList.add('leading'); sA.textContent = 'TRAILING BY ' + diff + ' PTS'; }
+      else { sA.textContent = 'SCORES TIED'; sB.textContent = 'SCORES TIED'; }
+
+      var tot = data.scoreA + data.scoreB, pctA = tot === 0 ? 50 : Math.round((data.scoreA / tot) * 100);
+      document.getElementById('barGold').style.width = pctA + '%';
+      document.getElementById('barRed').style.width = (100 - pctA) + '%';
+      document.getElementById('pointsPctLabel').textContent = pctA + '% — ' + (100 - pctA) + '%';
+      document.getElementById('syncText').textContent = 'Last synced: ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    }
+    function tapCheer(h) {
+      if (navigator.vibrate) try { navigator.vibrate(12); } catch (e) {}
+      if (h === 'A') {
+        pendingA++; comboCountA++; flashCard('cardA'); spawnParticle('cardA', 'A');
+        var tA = document.getElementById('comboA');
+        if (comboCountA >= 2) { tA.textContent = comboCountA + 'X COMBO!'; tA.classList.add('active'); }
+        clearTimeout(comboTimerA); comboTimerA = setTimeout(function() { comboCountA = 0; tA.classList.remove('active'); }, 1200);
+      } else {
+        pendingB++; comboCountB++; flashCard('cardB'); spawnParticle('cardB', 'B');
+        var tB = document.getElementById('comboB');
+        if (comboCountB >= 2) { tB.textContent = comboCountB + 'X COMBO!'; tB.classList.add('active'); }
+        clearTimeout(comboTimerB); comboTimerB = setTimeout(function() { comboCountB = 0; tB.classList.remove('active'); }, 1200);
+      }
+      updateCheerUI();
+      if (!flushTimer) flushTimer = setTimeout(flushCheers, 1200);
+    }
+    window.handleCheerAckA = function(d) { inFlightA = 0; renderScores(d); };
+    window.handleCheerAckB = function(d) { inFlightB = 0; renderScores(d); };
+    function sendCheerBatch(h, c) {
+      var id = 'cr-' + h + '-' + Date.now(), s = document.createElement('script');
+      s.id = id; s.src = API_URL + '?action=cheer&house=' + h + '&count=' + c + '&callback=' + (h === 'A' ? 'handleCheerAckA' : 'handleCheerAckB') + '&t=' + Date.now();
+      s.onload = s.onerror = function() { setTimeout(function() { var e = document.getElementById(id); if (e) e.remove(); }, 500); };
+      document.body.appendChild(s);
+    }
+    function flushCheers() {
+      flushTimer = null;
+      if (pendingA > 0 && inFlightA === 0) { var a = Math.min(30, pendingA); pendingA -= a; inFlightA = a; sendCheerBatch('A', a); }
+      if (pendingB > 0 && inFlightB === 0) { var b = Math.min(30, pendingB); pendingB -= b; inFlightB = b; sendCheerBatch('B', b); }
+      if (pendingA > 0 || pendingB > 0) flushTimer = setTimeout(flushCheers, 1200);
+    }
+    window.handleLiveScores = function(d) { renderScores(d); };
+    function pollScores() {
+      var old = document.getElementById('as-poll'); if (old) old.remove();
+      var s = document.createElement('script'); s.id = 'as-poll'; s.src = API_URL + '?callback=handleLiveScores&t=' + Date.now();
+      document.body.appendChild(s);
+    }
+    window.addEventListener('message', function(ev) {
+      if (ev.data && ev.data.type === 'JAZBA_DATA') renderScores(ev.data.payload);
+    });
+    function toggleFullscreen() {
+      var el = document.documentElement;
+      if (!document.fullscreenElement) { if (el.requestFullscreen) el.requestFullscreen().catch(function() {}); }
+      else { if (document.exitFullscreen) document.exitFullscreen().catch(function() {}); }
+    }
+    if (!document.documentElement.requestFullscreen) document.getElementById('fsBtn').style.display = 'none';
+    document.addEventListener('keydown', function(e) {
+      if (e.key.toLowerCase() === 'f') toggleFullscreen();
+      if (e.key.toLowerCase() === 't') cycleTheme();
+    });
+    pollScores();
+    setInterval(pollScores, 3000);
+  </script>
+</body>
+</html>

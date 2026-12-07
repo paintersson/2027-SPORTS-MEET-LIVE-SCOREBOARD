@@ -66,7 +66,9 @@
       --badge-bg: #fee2e2; --badge-border: #ef4444; --badge-text: #991b1b;
       --stat-bg: #fef2f2; --stat-border: #fca5a5; --stat-label: #991b1b; --stat-sub: #b91c1c;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
     body {
       background: var(--bg-canvas); background-color: var(--bg-solid); color: var(--text-main);
       font-family: 'Montserrat', sans-serif; height: 100vh; height: 100dvh; width: 100vw;
@@ -115,14 +117,20 @@
       text-transform: uppercase; background: var(--hero-grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; filter: var(--hero-shadow);
     }
     .winner-sub { font-size: clamp(0.75rem, 1.6vw, 1.05rem); font-weight: 700; color: var(--text-muted); letter-spacing: 0.14em; text-transform: uppercase; }
+
+    /* Two-Line Stacked Labels + Score Inside Stat Cards */
     .stats-grid { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(0.5rem, 1.5vw, 1rem); margin-top: 0.3vh; }
     .stat-box {
       background: var(--stat-bg); border: 1.5px solid var(--stat-border); border-radius: 18px;
-      padding: clamp(0.6rem, 1.4vh, 1rem) 0.6rem; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+      padding: clamp(0.65rem, 1.5vh, 1.05rem) 0.7rem; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
     }
-    .stat-label { font-size: clamp(0.56rem, 1.1vw, 0.72rem); font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--stat-label); }
-    .stat-value { font-family: 'Oswald', sans-serif; font-size: clamp(1.5rem, 3.6vw, 2.6rem); font-weight: 700; line-height: 1.05; color: var(--stat-value); }
-    .stat-sub { font-size: clamp(0.56rem, 1vw, 0.7rem); font-weight: 700; color: var(--stat-sub); letter-spacing: 0.06em; text-transform: uppercase; }
+    .stat-left {
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    }
+    .stat-label { font-size: clamp(0.62rem, 1.15vw, 0.76rem); font-weight: 900; letter-spacing: 0.14em; text-transform: uppercase; color: var(--stat-label); line-height: 1.15; }
+    .stat-sub { font-size: clamp(0.54rem, 0.95vw, 0.68rem); font-weight: 700; color: var(--stat-sub); letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.85; line-height: 1.15; }
+    .stat-value { font-family: 'Oswald', sans-serif; font-size: clamp(1.65rem, 3.8vw, 2.7rem); font-weight: 700; line-height: 1.02; color: var(--stat-value); font-variant-numeric: tabular-nums; }
+
     .celebrate-btn {
       margin-top: 0.4vh; background: var(--btn-bg); color: var(--btn-text); border: none; border-radius: 14px;
       padding: clamp(0.7rem, 1.5vh, 0.95rem) clamp(1.4rem, 3vw, 2.2rem); font-family: inherit;
@@ -130,10 +138,11 @@
     }
     .celebrate-btn:active { transform: scale(0.95); }
     footer { text-align: center; font-size: clamp(0.62rem, 1.2vw, 0.75rem); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); z-index: 10; }
+
     @media (max-aspect-ratio: 1/1) {
       .stats-grid { grid-template-columns: 1fr; gap: 0.55rem; }
       .stat-box { flex-direction: row; justify-content: space-between; padding: 0.65rem 1rem; border-radius: 14px; }
-      .stat-left { display: flex; flex-direction: column; align-items: flex-start; text-align: left; }
+      .stat-left { align-items: flex-start; text-align: left; }
       .fs-label { display: none; }
     }
   </style>
@@ -181,15 +190,24 @@
 
         <div class="stats-grid">
           <div class="stat-box">
-            <div class="stat-left"><span class="stat-label">Winning Score</span><span class="stat-sub" id="marginLabel">Champions</span></div>
+            <div class="stat-left">
+              <span class="stat-label">Winning Score</span>
+              <span class="stat-sub" id="marginLabel">Champions</span>
+            </div>
             <span class="stat-value" id="winScore">—</span>
           </div>
           <div class="stat-box">
-            <div class="stat-left"><span class="stat-label">Crowd Cheers</span><span class="stat-sub">Fan Support</span></div>
+            <div class="stat-left">
+              <span class="stat-label">Crowd Cheers</span>
+              <span class="stat-sub">Fan Support</span>
+            </div>
             <span class="stat-value" id="winCheers">—</span>
           </div>
           <div class="stat-box">
-            <div class="stat-left"><span class="stat-label">Runner-Up</span><span class="stat-sub" id="runnerName">Red Mustang</span></div>
+            <div class="stat-left">
+              <span class="stat-label">Runner-Up</span>
+              <span class="stat-sub" id="runnerName">Red Mustang</span>
+            </div>
             <span class="stat-value" id="runnerScore">—</span>
           </div>
         </div>
